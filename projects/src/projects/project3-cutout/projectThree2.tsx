@@ -32,12 +32,11 @@ const ProjectThree = () => {
     const trackingRef2 = useRef<HTMLDivElement>(null);
     const isMoving = useRef<MovingContext>(MOVING_CONTEXT);
     const isReturning = useRef(false);
-const resetCall = useRef<gsap.core.Tween | null>(null);
+    const resetCall = useRef<gsap.core.Tween | null>(null);
     const followDuration = 3;
-    const snapDuration = 2.5;
     const followEasing = "back.out";
-    const easing = "power3.out";
-
+    const radiusMid = 1 / 20; // 0 = no movement, 1 = full movement
+    const radiusSmall = 1 / 6; // 0 = no movement, 1 = full movement
     useGSAP(() => {
         const textMove = () => {
             const target = marker.current;
@@ -127,9 +126,6 @@ const resetCall = useRef<gsap.core.Tween | null>(null);
             "--mask-small-brightness": 1,
             duration: 1
         }, "-=0.9")
-
-       const radiusMid = 1 / 6; // 0 = no movement, 1 = full movement
-       const radiusSmall = 1 / 5; // 0 = no movement, 1 = full movement
 
         const mapCursorToMask = (position: number, radius: number) => {
             const normalized = position * 2 - 1;
@@ -239,44 +235,44 @@ const resetCall = useRef<gsap.core.Tween | null>(null);
                             <span className={styles.buttonSubtext}>01.</span>
                             <span className={styles.buttonName}>Stanisław Wyspiański</span>
                         </span>
-                        <span className={styles.buttonSubtext}>REACT, WEBFLOW, FIGMA</span>
+                        <span className={styles.buttonSubtext}>Symbolizm, Ludowość</span>
                     </div>
                     <div className={styles.button}>
                         <span className={styles.buttonContent}>
                             <span className={styles.buttonSubtext}>02.</span>
-                            <span className={styles.buttonName}>Jan Kochanowski</span>
+                            <span className={styles.buttonName}>Władysław Reymont</span>
                         </span>
-                        <span className={styles.buttonSubtext}>REACT, WEBFLOW, FIGMA</span>
+                        <span className={styles.buttonSubtext}>Chłopomania, Naturalizm</span>
                     </div>
                     <div className={styles.button}>
                         <span className={styles.buttonContent}>
                             <span className={styles.buttonSubtext}>03.</span>
-                            <span className={styles.buttonName}>Adam Mickiewicz</span>
+                            <span className={styles.buttonName}>Kazimierz Przerwa-Tetmajer</span>
                         </span>
-                        <span className={styles.buttonSubtext}>REACT, WEBFLOW, FIGMA</span>
+                        <span className={styles.buttonSubtext}>Impresjonizm, Dekadentyzm</span>
                     </div>
                 </div>
             </div>
             <div className={styles.wrapper} ref={wrapperRef}>
                 <div className={`${styles.card}`} ref={firstCardRef}>
                     <div className={`${styles.trackingOuter}`} ref={trackingRef2}>
-                        <span>Open</span>
-                        <span>Studio</span>
-                        <span>Night</span>
+                        <span>Dusza</span>
+                        <span>szuka</span>
+                        <span>ciszy</span>
                     </div>
                 </div>
                 <div className={`${styles.card} ${styles.cardMiddle}`} ref={markerWrapperRef}>
                     <div id="cardContent2" className={`${styles.tracking} trackingContent`} ref={trackingRef}>
-                        <span>Open</span>
-                        <span>Studio</span>
-                        <span>Night</span>
+                        <span>Dusza</span>
+                        <span>szuka</span>
+                        <span>ciszy</span>
                     </div>
                     <div id='contentMiddle' className={`${styles.cardContent} ${styles.cardContentMiddle}`}>
                         <div className={`${styles.card} ${styles.cardSmall}`} ref={cardSmall}>
                             <div id='contentSmall' className={`${styles.cardContent} ${styles.cardContentSmall}`}>
-                                <span>Open</span>
-                                <span>Studio</span>
-                                <span>Night</span>
+                                <span>Dusza</span>
+                                <span>szuka</span>
+                                <span>ciszy</span>
                             </div>
                             <div id='marker' className={`${styles.marker}`} ref={marker}></div>
                         </div>

@@ -17,6 +17,8 @@ $main: rgb(192, 65, 86);
     left: 0;
     padding-top: 10px;
     padding-left: 20px;
+    z-index: 2;
+    background: linear-gradient(90deg, $background, $background, transparent);
 }
 
 .headline {
@@ -65,7 +67,6 @@ $main: rgb(192, 65, 86);
     justify-content: space-between;
     padding: 16px 0;
     width: 100%;
-    z-index: 2;
     font-family: "kepler-3-subhead-condensed", sans-serif;
     font-weight: 400;
     font-style: italic;
@@ -123,7 +124,7 @@ $main: rgb(192, 65, 86);
     --mask-width-expanded: 120vw;
     --mask-height-expanded: 120vh;
 
-    --base-rotation-middle: -15;
+    --base-rotation-middle: 10;
     --base-rotation-small: 0;
     --change-rotation-middle: -10;
     --change-rotation-small: 15;
@@ -138,12 +139,12 @@ $main: rgb(192, 65, 86);
         (var(--mask-y) / 100) * var(--change-rotation-small)
     );
 
-    --rotate-middle-deg: var(--testingMiddle);
-    --rotate-small-deg: calc(var(--testingSmall));
+    --rotate-middle-deg: calc(var(--testingMiddle) * -1);
+    --rotate-small-deg: calc(var(--testingSmall) * -1);
 
     --text-outer: 25vw;
-    --text-middle: 20vw;
-    --text-small: 15vw;
+    --text-middle: 18vw;
+    --text-small: 12vw;
 }
 
 .wrapper {
@@ -185,12 +186,18 @@ $main: rgb(192, 65, 86);
     // font-family: "vincente", serif;
     // font-variation-settings: "wght" 450;
     
-     font-family: "kepler-3-subhead-condensed", sans-serif;
-    font-weight: 400;
+    //  font-family: "kepler-3-subhead-condensed", sans-serif;
+
+//     font-family: "agency-fb-compressed", sans-serif;
+// font-weight: 700;
+// font-style: normal;
+
+font-family: "gazzetta-variable", sans-serif;
+font-variation-settings: "wght" 400;
+    // font-weight: 400;
     pointer-events: none;
     text-transform: uppercase;
     white-space: nowrap;
-    z-index: 2;
 }
 
 .cardFirst {
@@ -222,6 +229,7 @@ $main: rgb(192, 65, 86);
     --middle-angle: calc(var(--rotate-middle-deg) * 1deg * (1 - var(--mask-middle-expand)));
 
     background-color: hsl(0 0% calc((1 - var(--mask-middle-expand)) * 100%));
+    z-index: 3;
 }
 
 .cardSmall {
@@ -326,7 +334,6 @@ $main: rgb(192, 65, 86);
 
     font-size: var(--text-middle);
     line-height: 0.9;
-    z-index: 0;
     pointer-events: none;
 }
 
@@ -342,5 +349,5 @@ $main: rgb(192, 65, 86);
     line-height: 0.9;
     transform: translate(-50%, -50%) rotate(calc(var(--base-rotation-middle) * 1deg + var(--rotate-middle-deg) * -1deg));
     pointer-events: none;
-    z-index: 0;
+    z-index: 1;
 }

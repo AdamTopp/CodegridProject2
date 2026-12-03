@@ -1,9 +1,11 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styles from './projectThree2.module.scss';
 import { useGSAP } from '@gsap/react';
 import { gsap } from "gsap";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import Logo from './tempLogo';
+import ShowText from './showText';
+import SvgFilters from './svgFilters';
 gsap.registerPlugin(useGSAP, MotionPathPlugin);
 
 interface MovingContext {
@@ -20,7 +22,35 @@ const MOVING_CONTEXT = {
     yMid: false,
 }
 
+export interface Item {
+    id: number,
+    name: string,
+    adjectives: string[],
+    cardContent: string[],
+};
+
+const ITEMS: Item[] = [
+    {
+        id: 0,
+        name: 'Stanisław Wyspiański',
+        adjectives: ['Symbolizm', 'Ludowość'],
+        cardContent: ['Poezja', 'Polskiej', 'Natury']
+    },
+    {
+        id: 1,
+        name: 'Kazimierz Przerwa‑Tetmajer',
+        adjectives: ['Impresjonizm', 'Dekadentyzm'],
+        cardContent: ['Wieś', 'nigdy', 'nie śpi']
+    },
+    {
+        id: 2,
+        name: 'Władysław Reymont',
+        adjectives: ['Chłopomania', 'Naturalizm'],
+        cardContent: ['Natura', 'tworzy', 'sztukę']
+    },
+]
 const ProjectThree = () => {
+    const [selectedItem, setSelectedItem] = useState<number>(0)
     const wrapperRef = useRef<HTMLDivElement>(null);
     const markerWrapperRef = useRef<HTMLDivElement>(null);
     const marker = useRef<HTMLDivElement>(null);
@@ -33,10 +63,34 @@ const ProjectThree = () => {
     const isMoving = useRef<MovingContext>(MOVING_CONTEXT);
     const isReturning = useRef(false);
     const resetCall = useRef<gsap.core.Tween | null>(null);
-    const followDuration = 3;
+    const followDuration = 2;
     const followEasing = "back.out";
     const radiusMid = 1 / 20; // 0 = no movement, 1 = full movement
     const radiusSmall = 1 / 6; // 0 = no movement, 1 = full movement
+
+    const blurRef = useRef(null);
+    const openTimeline = useRef<gsap.core.Timeline | null>(null);
+
+    const selectId = (id: number) => {
+        if(!isExpanded.current) {
+            setSelectedItem(id);
+        }
+    }
+
+    const handleMouseDown = () => {
+        const tl = openTimeline.current;
+
+        if (!tl) return;
+
+        if (isExpanded.current) {
+            tl.reverse();
+            isExpanded.current = false;
+        } else {
+            tl.play();
+            isExpanded.current = true;
+        }
+    };
+
     useGSAP(() => {
         const textMove = () => {
             const target = marker.current;
@@ -48,8 +102,8 @@ const ProjectThree = () => {
                     target,
                     middleCard,
                     {
-                        x: target.offsetWidth / 2,
-                        y: target.offsetHeight / 2,
+                    x: target.offsetWidth / 2,
+                    y: target.offsetHeight / 2,
                     }
                 );
 
@@ -115,18 +169,22 @@ const ProjectThree = () => {
             }
         });
 
-        tl.to(`.${styles.wrapper}`, {
+        tl.to([`.${styles.wrapper}`, `.${styles.section}`], {
             "--mask-middle-expand": 1,
-            "--mask-middle-brightness": 1,
             width: '100%',
             duration: 1
         })
         .to(`.${styles.wrapper}`, {
             "--mask-small-expand": 1,
-            "--mask-small-brightness": 1,
+            duration: 1
+        }, "-=0.9")
+        .to(`.${styles.wrapper}`, {
+            "--mask-content-expand": 1,
             duration: 1
         }, "-=0.9")
 
+        openTimeline.current = tl;
+    
         const mapCursorToMask = (position: number, radius: number) => {
             const normalized = position * 2 - 1;
             return 50 + normalized * radius * 50;
@@ -159,16 +217,15 @@ const ProjectThree = () => {
             }
         };
 
-        const handleMouseDown = (event: MouseEvent) => {
-            if (isExpanded?.current === true) {
-                tl.reverse();
-                isExpanded.current = false;
-            } else {
-                tl.play()
-
-                isExpanded.current = true;
-            }
-        };
+        // const handleMouseDown = (event: MouseEvent) => {
+        //     if (isExpanded?.current === true) {
+        //         tl.reverse();
+        //         isExpanded.current = false;
+        //     } else {
+        //         tl.play();
+        //         isExpanded.current = true;
+        //     }
+        // };
 
         const mouseMoveComplete = (key: keyof MovingContext) => {
             if (isReturning.current) return;
@@ -181,8 +238,7 @@ const ProjectThree = () => {
 
             if (allComplete) {
                 resetCall.current?.kill();
-
-                resetCall.current = gsap.delayedCall(1, () => {
+                resetCall.current = gsap.delayedCall(0.2, () => {
                     isReturning.current = true;
 
                     xTo(50);
@@ -206,6 +262,7 @@ const ProjectThree = () => {
             resizeObserver.observe(ref);
         }
         gsap.ticker.add(textMove);
+
         return () => {
             const ref = wrapperRef?.current;
             gsap.ticker.remove(textMove);
@@ -218,61 +275,51 @@ const ProjectThree = () => {
 
     });
 
-
     return (
         <section className={styles.section}>
+            <SvgFilters />
             <div className={styles.content}>
-                <div className={styles.logo}><Logo /></div>
-                <div className={styles.headline}>
-                    <div className={styles.headlineHeader}>
-                        <div>Selected</div>
-                        <div className={styles.headlineHeaderCursive}>Adam Mickiewicz</div>
+                <div className={styles.contentWrapper}>
+                    <div className={styles.logo}><Logo /></div>
+                    <div className={styles.headline}>
+                        <div className={styles.headlineHeader}>
+                            <div>Wybrana kolekcja</div>
+                            <div className={styles.headlineHeaderCursive}>{ITEMS.find((i) => i.id === selectedItem)?.name}</div>
+                        </div>
+                    </div>
+                    <div className={styles.buttons}>
+                        {ITEMS.map((el, ind) => (
+                            <div className={styles.button} onMouseEnter={() => selectId(ind)} onClick={() => handleMouseDown()}>
+                                <span className={styles.buttonContent}>
+                                    <span className={styles.buttonSubtext}>0{ind+1}.</span>
+                                    <span className={styles.buttonName}>{el.name}</span>
+                                </span>
+                                <span className={styles.buttonSubtext}>{el.adjectives.join(', ')}</span>
+                            </div>
+                        ))}
                     </div>
                 </div>
-                <div className={styles.buttons}>
-                    <div className={styles.button}>
-                        <span className={styles.buttonContent}>
-                            <span className={styles.buttonSubtext}>01.</span>
-                            <span className={styles.buttonName}>Stanisław Wyspiański</span>
-                        </span>
-                        <span className={styles.buttonSubtext}>Symbolizm, Ludowość</span>
-                    </div>
-                    <div className={styles.button}>
-                        <span className={styles.buttonContent}>
-                            <span className={styles.buttonSubtext}>02.</span>
-                            <span className={styles.buttonName}>Władysław Reymont</span>
-                        </span>
-                        <span className={styles.buttonSubtext}>Chłopomania, Naturalizm</span>
-                    </div>
-                    <div className={styles.button}>
-                        <span className={styles.buttonContent}>
-                            <span className={styles.buttonSubtext}>03.</span>
-                            <span className={styles.buttonName}>Kazimierz Przerwa-Tetmajer</span>
-                        </span>
-                        <span className={styles.buttonSubtext}>Impresjonizm, Dekadentyzm</span>
-                    </div>
+                <div className={styles.contentBackdrops}>
+                    <div className={styles.contentBackdropOne}></div>
+                    <div className={styles.contentBackdropTwo}></div>
                 </div>
+                <div className={styles.contentShadow}></div>
             </div>
             <div className={styles.wrapper} ref={wrapperRef}>
                 <div className={`${styles.card}`} ref={firstCardRef}>
                     <div className={`${styles.trackingOuter}`} ref={trackingRef2}>
-                        <span>Dusza</span>
-                        <span>szuka</span>
-                        <span>ciszy</span>
+                        <ShowText items={ITEMS} selectedId={selectedItem} />
                     </div>
                 </div>
                 <div className={`${styles.card} ${styles.cardMiddle}`} ref={markerWrapperRef}>
                     <div id="cardContent2" className={`${styles.tracking} trackingContent`} ref={trackingRef}>
-                        <span>Dusza</span>
-                        <span>szuka</span>
-                        <span>ciszy</span>
+                        <ShowText items={ITEMS} selectedId={selectedItem} />
                     </div>
+                    <div className={styles.contentShadow2}></div>
                     <div id='contentMiddle' className={`${styles.cardContent} ${styles.cardContentMiddle}`}>
                         <div className={`${styles.card} ${styles.cardSmall}`} ref={cardSmall}>
                             <div id='contentSmall' className={`${styles.cardContent} ${styles.cardContentSmall}`}>
-                                <span>Dusza</span>
-                                <span>szuka</span>
-                                <span>ciszy</span>
+                                <ShowText items={ITEMS} selectedId={selectedItem} />
                             </div>
                             <div id='marker' className={`${styles.marker}`} ref={marker}></div>
                         </div>

@@ -61,7 +61,7 @@ const SvgFilters = () => {
                 <filter id="grainyBlurInner">
                     <feTurbulence
                         type="fractalNoise"
-                        baseFrequency="0.8"
+                        baseFrequency="0.95"
                         numOctaves="3"
                         seed="2"
                         result="noise"
@@ -70,7 +70,7 @@ const SvgFilters = () => {
                     {/* Blur the original text */}
                     <feGaussianBlur
                         in="SourceGraphic"
-                        stdDeviation="1.2"
+                        stdDeviation="1.05"
                         result="blur"
                     />
 
@@ -78,7 +78,7 @@ const SvgFilters = () => {
                     <feDisplacementMap
                         in="blur"
                         in2="noise"
-                        scale="1.8"
+                        scale="1.4"
                         xChannelSelector="R"
                         yChannelSelector="G"
                     />

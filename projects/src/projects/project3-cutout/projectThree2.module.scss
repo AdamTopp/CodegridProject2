@@ -210,7 +210,7 @@ $growScaleInside: 6;
     --rotate-small-deg: calc(var(--testingSmall) * -1);
     --text-outer: calc(var(--mask-width-base) * 0.725);
     --text-middle: calc(var(--mask-width-base) * 0.435);
-    --text-small: calc(var(--mask-width-base) * 0.315);
+    --text-small: calc(var(--mask-width-base) * 0.3);
 }
 
 .wrapper {

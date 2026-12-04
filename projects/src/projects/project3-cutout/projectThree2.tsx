@@ -69,10 +69,22 @@ const ProjectThree = () => {
     const radiusSmall = 1 / 6; // 0 = no movement, 1 = full movement
 
     const blurRef = useRef(null);
+    const xToRef = useRef<gsap.QuickToFunc>(null);
+    const yToRef = useRef<gsap.QuickToFunc>(null);
+    const xMidToRef = useRef<gsap.QuickToFunc>(null);
+    const yMidToRef = useRef<gsap.QuickToFunc>(null);
     const openTimeline = useRef<gsap.core.Timeline | null>(null);
 
     const selectId = (id: number) => {
-        if(!isExpanded.current) {
+        const xTo = xToRef.current;
+        const yTo = yToRef.current;
+        const xMidTo = xMidToRef.current;
+        const yMidTo = yMidToRef.current;
+        if(!isExpanded.current && xTo && yTo && xMidTo && yMidTo && id !== selectedItem) {
+            xTo(50)
+            yTo(50)
+            xMidTo(50)
+            yMidTo(50)
             setSelectedItem(id);
         }
     }
@@ -140,6 +152,7 @@ const ProjectThree = () => {
             onUpdate: textMove,
             onComplete: () => mouseMoveComplete("xSmall")
         });
+        xToRef.current = xTo;
 
         const yTo = gsap.quickTo(`.${styles.wrapper}`, "--mask-y", {
             duration: followDuration,
@@ -147,6 +160,7 @@ const ProjectThree = () => {
             onUpdate: textMove,
             onComplete: () => mouseMoveComplete("ySmall")
         });
+        yToRef.current = yTo;
 
         const xToMid = gsap.quickTo(`.${styles.wrapper}`, "--mask-mid-x", {
             duration: followDuration,
@@ -154,6 +168,7 @@ const ProjectThree = () => {
             onUpdate: textMove,
             onComplete: () => mouseMoveComplete("xMid")
         });
+        xMidToRef.current = xToMid;
 
         const yToMid = gsap.quickTo(`.${styles.wrapper}`, "--mask-mid-y", {
             duration: followDuration,
@@ -161,6 +176,7 @@ const ProjectThree = () => {
             onUpdate: textMove,
             onComplete: () => mouseMoveComplete("yMid")
         });
+        yMidToRef.current = yToMid;
 
         const tl = gsap.timeline({
             paused: true,
@@ -216,16 +232,6 @@ const ProjectThree = () => {
                 yToMid(mapCursorToMask(h, radiusMid));
             }
         };
-
-        // const handleMouseDown = (event: MouseEvent) => {
-        //     if (isExpanded?.current === true) {
-        //         tl.reverse();
-        //         isExpanded.current = false;
-        //     } else {
-        //         tl.play();
-        //         isExpanded.current = true;
-        //     }
-        // };
 
         const mouseMoveComplete = (key: keyof MovingContext) => {
             if (isReturning.current) return;

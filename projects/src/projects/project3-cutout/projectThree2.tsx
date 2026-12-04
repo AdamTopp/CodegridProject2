@@ -40,13 +40,13 @@ const ITEMS: Item[] = [
         id: 1,
         name: 'Kazimierz Przerwa‑Tetmajer',
         adjectives: ['Impresjonizm', 'Dekadentyzm'],
-        cardContent: ['Wieś', 'nigdy', 'nie śpi']
+        cardContent: ['Pejzarz', 'gorskiego', 'piekna']
     },
     {
         id: 2,
         name: 'Władysław Reymont',
         adjectives: ['Chłopomania', 'Naturalizm'],
-        cardContent: ['Natura', 'tworzy', 'sztukę']
+        cardContent: ['Kroniki', 'wiejskich', 'dramatow']
     },
 ]
 const ProjectThree = () => {

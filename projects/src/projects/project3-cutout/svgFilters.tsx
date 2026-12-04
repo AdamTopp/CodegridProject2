@@ -7,7 +7,7 @@ const SvgFilters = () => {
                 <filter id="grainyBlurOuter">
                     <feTurbulence
                         type="fractalNoise"
-                        baseFrequency="0.6"
+                        baseFrequency="0.44"
                         numOctaves="1"
                         seed="2"
                         result="noise"
@@ -24,7 +24,7 @@ const SvgFilters = () => {
                     <feDisplacementMap
                         in="blur"
                         in2="noise"
-                        scale="15"
+                        scale="10"
                         xChannelSelector="R"
                         yChannelSelector="G"
                     />
@@ -34,7 +34,7 @@ const SvgFilters = () => {
                 <filter id="grainyBlurMiddle">
                     <feTurbulence
                         type="fractalNoise"
-                        baseFrequency="0.8"
+                        baseFrequency="0.6"
                         numOctaves="1"
                         seed="2"
                         result="noise"
@@ -51,7 +51,7 @@ const SvgFilters = () => {
                     <feDisplacementMap
                         in="blur"
                         in2="noise"
-                        scale="2.65"
+                        scale="3.65"
                         xChannelSelector="R"
                         yChannelSelector="G"
                     />
@@ -70,7 +70,7 @@ const SvgFilters = () => {
                     {/* Blur the original text */}
                     <feGaussianBlur
                         in="SourceGraphic"
-                        stdDeviation="1"
+                        stdDeviation="1.2"
                         result="blur"
                     />
 
@@ -78,7 +78,7 @@ const SvgFilters = () => {
                     <feDisplacementMap
                         in="blur"
                         in2="noise"
-                        scale="1"
+                        scale="1.8"
                         xChannelSelector="R"
                         yChannelSelector="G"
                     />

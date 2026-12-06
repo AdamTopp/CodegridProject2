@@ -283,66 +283,98 @@ const ProjectThree = () => {
         };
     });
 
-    const tl = useRef<gsap.core.Timeline | null>(null);
+    const nextTimelineRef = useRef<gsap.core.Timeline | null>(null);
+    const selectedIdRef = useRef(0);
     const t1 = useRef<gsap.core.Timeline | null>(null);
     const t2 = useRef<gsap.core.Timeline | null>(null);
     const t3 = useRef<gsap.core.Timeline | null>(null);
 
-    const getCurrentTimeline = useCallback(() => {
-        if(selectedItem === 0) {
-            return t1.current;
-        } else if(selectedItem === 1) {
-            return t2.current;
-        } else {
-            return t3.current;
-        }
-    }, [selectedItem])
-
     useGSAP(() => {
-        t1.current = gsap.timeline({ paused: true });
-        tl.current = gsap.timeline({ paused: true, onComplete: () => {
+        const onComplete = () => {
+            let selectedTl;
+            if(selectedIdRef.current === 0) {
+                selectedTl = t1.current;
+            } else if(selectedIdRef.current === 1) {
+                selectedTl = t2.current;
+            } else {
+                selectedTl = t3.current;
+            }
             currentTimeline.current?.revert();
-            const currTl = getCurrentTimeline();
-            currentTimeline.current = currTl;
-            tl.current?.revert();
-            currentTimeline.current?.play()
-        }});
-        t2.current = gsap.timeline({ paused: true });
-        t3.current = gsap.timeline({ paused: true });
+            currentTimeline.current = selectedTl;
+            currentTimeline.current?.tweenTo("staggerComplete");
+        }
+        t1.current = gsap.timeline({ paused: true, onComplete });
+        t2.current = gsap.timeline({ paused: true, onComplete });
+        t3.current = gsap.timeline({ paused: true, onComplete });
 
-        tl.current.to(`.${styles.descriptionList}`, {
+        t1.current
+        .set(`#WyspianskiInfo.${styles.descriptionList} div`, { "--progress": 0 })
+        .set(`#WyspianskiInfo.${styles.descriptionList}`, { opacity: 1 })
+        .to(`#WyspianskiInfo.${styles.descriptionList} div`, {
+            "--progress": 1,
+            // duration: 0.5,
+            stagger: {
+                amount: 0.5, // 1 sekunda łącznie rozdzielona między starty elementów
+            }
+        })
+        .add("staggerComplete")
+        .to(`#WyspianskiInfo.${styles.descriptionList}`, {
             opacity: 0,
-            duration: 0.5,
-        });
+            duration: 0.3,
+        })
 
-        t1.current.to(`#WyspianskiInfo.${styles.descriptionList} div`, {
-            opacity: 1,
-            duration: 2,
-            stagger: 0.3
-        });
+        t2.current
+        .set(`#TetmayerInfo.${styles.descriptionList} div`, { "--progress": 0 })
+        .set(`#TetmayerInfo.${styles.descriptionList}`, { opacity: 1 })
+        .to(`#TetmayerInfo.${styles.descriptionList} div`, {
+            "--progress": 1,
+            // duration: 0.5,
+            stagger: {
+                amount: 0.5, // 1 sekunda łącznie rozdzielona między starty elementów
+            }
+        })
+        .add("staggerComplete")
+        .to(`#TetmayerInfo.${styles.descriptionList}`, {
+            opacity: 0,
+            duration: 0.3,
+        })
 
-        t2.current.to(`#TetmayerInfo.${styles.descriptionList} div`, {
-            opacity: 1,
-            duration: 2,
-            stagger: 0.3
-        });
+        t3.current
+        .set(`#ReymontInfo.${styles.descriptionList} div`, { "--progress": 0 })
+        .set(`#ReymontInfo.${styles.descriptionList}`, { opacity: 1 })
+        .to(`#ReymontInfo.${styles.descriptionList} div`, {
+            "--progress": 1,
+            // duration: 0.5,
+            stagger: {
+                amount: 0.5, // 1 sekunda łącznie rozdzielona między starty elementów
+            }
+        })
+        .add("staggerComplete")
+        .to(`#ReymontInfo.${styles.descriptionList}`, {
+            opacity: 0,
+            duration: 0.3,
+        })
 
-        t3.current.to(`#ReymontInfo.${styles.descriptionList} div`, {
-            opacity: 1,
-            duration: 2,
-            stagger: 0.3
-        });
-    }, [getCurrentTimeline]);
+    }, []);
 
     useEffect(() => {
+        selectedIdRef.current = selectedItem;
         if (currentTimeline.current === null) {
-            const currTl = getCurrentTimeline();
-            currentTimeline.current = currTl;
-            currentTimeline.current?.play();
+            let selectedTl;
+            if(selectedIdRef.current === 0) {
+                selectedTl = t1.current;
+            } else if(selectedIdRef.current === 1) {
+                selectedTl = t2.current;
+            } else {
+                selectedTl = t3.current;
+            }
+            currentTimeline.current = selectedTl;
+            currentTimeline.current?.tweenTo("staggerComplete");
         } else {
-            tl.current?.play();
+            currentTimeline.current.play();
         }
-    }, [getCurrentTimeline]);
+    }, [selectedItem]);
+
     return (
         <section className={styles.section}>
             <SvgFilters />
@@ -362,16 +394,16 @@ const ProjectThree = () => {
                                 <div>Item 4</div>
                             </div>
                             <div id='TetmayerInfo' className={styles.descriptionList}>
-                                <div>Item 1</div>
-                                <div>Item 2</div>
-                                <div>Item 3</div>
-                                <div>Item 4</div>
+                                <div>Item 5</div>
+                                <div>Item 6</div>
+                                <div>Item 7</div>
+                                <div>Item 8</div>
                             </div>
                             <div id='ReymontInfo' className={styles.descriptionList}>
-                                <div>Item 1</div>
-                                <div>Item 2</div>
-                                <div>Item 3</div>
-                                <div>Item 4</div>
+                                <div>Item 9</div>
+                                <div>Item 10</div>
+                                <div>Item 11</div>
+                                <div>Item 12</div>
                             </div>
                         </div>
                     </div>

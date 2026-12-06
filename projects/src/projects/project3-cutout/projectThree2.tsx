@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import styles from './projectThree2.module.scss';
 import { useGSAP } from '@gsap/react';
 import { gsap } from "gsap";
@@ -32,19 +32,20 @@ export interface Item {
 const ITEMS: Item[] = [
     {
         id: 0,
-        name: 'Stanisław Wyspiański',
+        name: 'Stanislaw\u00a0Wyspianski',
         adjectives: ['Symbolizm', 'Ludowość'],
         cardContent: ['Poezja', 'Polskiej', 'Natury']
+
     },
     {
         id: 1,
-        name: 'Kazimierz Przerwa‑Tetmajer',
+        name: 'Kazimierz\u00a0Przerwa‑Tetmajer',
         adjectives: ['Impresjonizm', 'Dekadentyzm'],
         cardContent: ['Pejzarz', 'gorskiego', 'piekna']
     },
     {
         id: 2,
-        name: 'Władysław Reymont',
+        name: 'Wladyslaw\u00a0Reymont',
         adjectives: ['Chłopomania', 'Naturalizm'],
         cardContent: ['Kroniki', 'wiejskich', 'dramatow']
     },
@@ -74,6 +75,8 @@ const ProjectThree = () => {
     const xMidToRef = useRef<gsap.QuickToFunc>(null);
     const yMidToRef = useRef<gsap.QuickToFunc>(null);
     const openTimeline = useRef<gsap.core.Timeline | null>(null);
+
+    const currentTimeline = useRef<gsap.core.Timeline | null>(null);
 
     const selectId = (id: number) => {
         const xTo = xToRef.current;
@@ -278,9 +281,68 @@ const ProjectThree = () => {
                 ref.removeEventListener("mousedown", handleMouseDown);
             }
         };
-
     });
 
+    const tl = useRef<gsap.core.Timeline | null>(null);
+    const t1 = useRef<gsap.core.Timeline | null>(null);
+    const t2 = useRef<gsap.core.Timeline | null>(null);
+    const t3 = useRef<gsap.core.Timeline | null>(null);
+
+    const getCurrentTimeline = useCallback(() => {
+        if(selectedItem === 0) {
+            return t1.current;
+        } else if(selectedItem === 1) {
+            return t2.current;
+        } else {
+            return t3.current;
+        }
+    }, [selectedItem])
+
+    useGSAP(() => {
+        t1.current = gsap.timeline({ paused: true });
+        tl.current = gsap.timeline({ paused: true, onComplete: () => {
+            currentTimeline.current?.revert();
+            const currTl = getCurrentTimeline();
+            currentTimeline.current = currTl;
+            tl.current?.revert();
+            currentTimeline.current?.play()
+        }});
+        t2.current = gsap.timeline({ paused: true });
+        t3.current = gsap.timeline({ paused: true });
+
+        tl.current.to(`.${styles.descriptionList}`, {
+            opacity: 0,
+            duration: 0.5,
+        });
+
+        t1.current.to(`#WyspianskiInfo.${styles.descriptionList} div`, {
+            opacity: 1,
+            duration: 2,
+            stagger: 0.3
+        });
+
+        t2.current.to(`#TetmayerInfo.${styles.descriptionList} div`, {
+            opacity: 1,
+            duration: 2,
+            stagger: 0.3
+        });
+
+        t3.current.to(`#ReymontInfo.${styles.descriptionList} div`, {
+            opacity: 1,
+            duration: 2,
+            stagger: 0.3
+        });
+    }, [getCurrentTimeline]);
+
+    useEffect(() => {
+        if (currentTimeline.current === null) {
+            const currTl = getCurrentTimeline();
+            currentTimeline.current = currTl;
+            currentTimeline.current?.play();
+        } else {
+            tl.current?.play();
+        }
+    }, [getCurrentTimeline]);
     return (
         <section className={styles.section}>
             <SvgFilters />
@@ -289,8 +351,28 @@ const ProjectThree = () => {
                     <div className={styles.logo}><Logo /></div>
                     <div className={styles.headline}>
                         <div className={styles.headlineHeader}>
-                            <div>Wybrana kolekcja</div>
+                            <div>Kolekcja klasyki</div>
                             <div className={styles.headlineHeaderCursive}>{ITEMS.find((i) => i.id === selectedItem)?.name}</div>
+                        </div>
+                        <div className={styles.description}>
+                            <div id='WyspianskiInfo' className={styles.descriptionList}>
+                                <div>Item 1</div>
+                                <div>Item 2</div>
+                                <div>Item 3</div>
+                                <div>Item 4</div>
+                            </div>
+                            <div id='TetmayerInfo' className={styles.descriptionList}>
+                                <div>Item 1</div>
+                                <div>Item 2</div>
+                                <div>Item 3</div>
+                                <div>Item 4</div>
+                            </div>
+                            <div id='ReymontInfo' className={styles.descriptionList}>
+                                <div>Item 1</div>
+                                <div>Item 2</div>
+                                <div>Item 3</div>
+                                <div>Item 4</div>
+                            </div>
                         </div>
                     </div>
                     <div className={styles.buttons}>

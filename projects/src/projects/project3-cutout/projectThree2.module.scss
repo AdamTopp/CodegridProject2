@@ -5,7 +5,7 @@
 
 $background: rgb(243, 243, 243);
 $main: rgb(194, 56, 56);
-$main3: rgb(189, 33, 33);
+$main3: rgb(207, 40, 40);
 $main2: rgb(207, 84, 84);
 $mainDark: rgb(233, 212, 212);
 $growScaleOuter: 3.25;
@@ -475,4 +475,22 @@ $growScaleInside: 6;
     position: absolute;
     width: 0;
     height: 0;
+}
+
+.description {
+    display: grid;
+    place-items: center;
+    color: $main;
+
+    &List {
+        // grid-area: 1 / 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5;
+        text-transform: uppercase;
+
+        & > div {
+            opacity: 0;
+        }
+    }
 }

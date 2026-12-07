@@ -283,8 +283,8 @@ const ProjectThree = () => {
         };
     });
 
-    const nextTimelineRef = useRef<gsap.core.Timeline | null>(null);
     const selectedIdRef = useRef(0);
+    const tl = useRef<gsap.core.Timeline | null>(null);
     const t1 = useRef<gsap.core.Timeline | null>(null);
     const t2 = useRef<gsap.core.Timeline | null>(null);
     const t3 = useRef<gsap.core.Timeline | null>(null);
@@ -299,67 +299,52 @@ const ProjectThree = () => {
             } else {
                 selectedTl = t3.current;
             }
-            currentTimeline.current?.revert();
+            tl.current?.seek(0).pause();
+            currentTimeline.current?.seek(0).pause();
             currentTimeline.current = selectedTl;
-            currentTimeline.current?.tweenTo("staggerComplete");
+            currentTimeline.current?.play();
         }
-        t1.current = gsap.timeline({ paused: true, onComplete });
-        t2.current = gsap.timeline({ paused: true, onComplete });
-        t3.current = gsap.timeline({ paused: true, onComplete });
+
+        tl.current = gsap.timeline({ paused: true, onComplete });
+        t1.current = gsap.timeline({ paused: true });
+        t2.current = gsap.timeline({ paused: true });
+        t3.current = gsap.timeline({ paused: true });
+
+        tl.current
+        .to(`.${styles.descriptionList}`, {
+            opacity: 0,
+            duration: 1,
+        })
 
         t1.current
-        .set(`#WyspianskiInfo.${styles.descriptionList} div`, { "--progress": 0 })
-        .set(`#WyspianskiInfo.${styles.descriptionList}`, { opacity: 1 })
+        .set(`.${styles.headlineHeader}`, { rotate: 45 })
         .to(`#WyspianskiInfo.${styles.descriptionList} div`, {
             "--progress": 1,
-            // duration: 0.5,
             stagger: {
                 amount: 0.5, // 1 sekunda łącznie rozdzielona między starty elementów
             }
-        })
-        .add("staggerComplete")
-        .to(`#WyspianskiInfo.${styles.descriptionList}`, {
-            opacity: 0,
-            duration: 0.3,
         })
 
         t2.current
-        .set(`#TetmayerInfo.${styles.descriptionList} div`, { "--progress": 0 })
-        .set(`#TetmayerInfo.${styles.descriptionList}`, { opacity: 1 })
         .to(`#TetmayerInfo.${styles.descriptionList} div`, {
             "--progress": 1,
-            // duration: 0.5,
             stagger: {
                 amount: 0.5, // 1 sekunda łącznie rozdzielona między starty elementów
             }
-        })
-        .add("staggerComplete")
-        .to(`#TetmayerInfo.${styles.descriptionList}`, {
-            opacity: 0,
-            duration: 0.3,
         })
 
         t3.current
-        .set(`#ReymontInfo.${styles.descriptionList} div`, { "--progress": 0 })
-        .set(`#ReymontInfo.${styles.descriptionList}`, { opacity: 1 })
         .to(`#ReymontInfo.${styles.descriptionList} div`, {
             "--progress": 1,
-            // duration: 0.5,
             stagger: {
                 amount: 0.5, // 1 sekunda łącznie rozdzielona między starty elementów
             }
         })
-        .add("staggerComplete")
-        .to(`#ReymontInfo.${styles.descriptionList}`, {
-            opacity: 0,
-            duration: 0.3,
-        })
-
     }, []);
 
-    useEffect(() => {
-        selectedIdRef.current = selectedItem;
+    useGSAP(() => {
         if (currentTimeline.current === null) {
+            selectedIdRef.current = selectedItem;
             let selectedTl;
             if(selectedIdRef.current === 0) {
                 selectedTl = t1.current;
@@ -368,12 +353,16 @@ const ProjectThree = () => {
             } else {
                 selectedTl = t3.current;
             }
+            console.log(t1.current);
             currentTimeline.current = selectedTl;
-            currentTimeline.current?.tweenTo("staggerComplete");
-        } else {
-            currentTimeline.current.play();
+            currentTimeline.current?.play();
+        } else if (selectedIdRef.current !== selectedItem){
+            console.log(t1.current);
+            selectedIdRef.current = selectedItem;
+            tl.current?.play();
         }
     }, [selectedItem]);
+
 
     return (
         <section className={styles.section}>

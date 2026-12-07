@@ -497,3 +497,19 @@ $growScaleInside: 6;
         }
     }
 }
+
+.list-container {
+    display: grid;
+}
+
+.list-container > ul {
+    grid-area: 1/1;
+}
+
+.list-container li {
+    --progress: 0;
+    filter: blur(calc((1 - var(--progress)) * 5px));
+    opacity: 0;
+    visibility: hidden;
+    list-style: none;
+}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import styles from './projectThree2.module.scss';
 import { useGSAP } from '@gsap/react';
 import { gsap } from "gsap";
@@ -6,7 +6,9 @@ import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import Logo from './tempLogo';
 import ShowText from './showText';
 import SvgFilters from './svgFilters';
-gsap.registerPlugin(useGSAP, MotionPathPlugin);
+import { SplitText } from 'gsap/SplitText';
+
+gsap.registerPlugin(useGSAP, MotionPathPlugin, SplitText);
 
 interface MovingContext {
     ySmall: boolean,
@@ -22,11 +24,24 @@ const MOVING_CONTEXT = {
     yMid: false,
 }
 
+interface Book {
+    name: string,
+    year: number
+}
+
+interface Info {
+    authorInfo: string[],
+    desciption: string,
+    genres: string[],
+    books: Book[]
+}
+
 export interface Item {
     id: number,
     name: string,
     adjectives: string[],
     cardContent: string[],
+    info: Info
 };
 
 const ITEMS: Item[] = [
@@ -34,20 +49,112 @@ const ITEMS: Item[] = [
         id: 0,
         name: 'Stanislaw\u00a0Wyspianski',
         adjectives: ['Symbolizm', 'Ludowość'],
-        cardContent: ['Poezja', 'Polskiej', 'Natury']
-
+        cardContent: ['Poezja', 'Polskiej', 'Natury'],
+        info: {
+            authorInfo: ['KRAKÓW, 15 STYCZNIA 1869r.', 'ARTYSTA TOTALNY, MALARZ, POETA', 'MŁODA POLSKA'],
+            desciption: 'Poezja utkana z szeptów liści, z wiedzy zebranej w korzeniach dawnych pokoleń',
+            genres: ['DRAMATURGIA', 'LIRYKA', 'POEMATY'],
+            books: [
+                {
+                    name: 'Wesele',
+                    year: 1876
+                },
+                {
+                    name: 'Wyzwolenie',
+                    year: 1876
+                },
+                {
+                    name: 'Noc listopadowa',
+                    year: 1876
+                },
+                {
+                    name: 'Klątwa',
+                    year: 1876
+                },
+                {
+                    name: 'Warszawianka',
+                    year: 1876
+                },
+                {
+                    name: 'Akropolis',
+                    year: 1876
+                },
+            ]
+        }
     },
     {
         id: 1,
         name: 'Kazimierz\u00a0Przerwa‑Tetmajer',
         adjectives: ['Impresjonizm', 'Dekadentyzm'],
-        cardContent: ['Pejzarz', 'gorskiego', 'piekna']
+        cardContent: ['Pejzarz', 'gorskiego', 'piekna'],
+         info: {
+            authorInfo: ['ZAKOPANE, 12 LUTEGO 1865', 'POETA, POWIEŚCIOPISARZ, DRAMATURG', 'MŁODA POLSKA'],
+            desciption: 'Wiersze malowane w cieniu górskich szczytów, w ciszy dolin i majestacie tatrzańskich turni',
+            genres: ['POEZJA', 'POWIEŚCI', 'DRAMATY'],
+            books: [
+                {
+                    name: 'Poezje',
+                    year: 1876
+                },
+                {
+                    name: 'Na Skalnym Podhalu',
+                    year: 1876
+                },
+                {
+                    name: 'Legenda Tatr',
+                    year: 1876
+                },
+                {
+                    name: 'Anioł Pański',
+                    year: 1876
+                },
+                {
+                    name: 'Królowa Tatr',
+                    year: 1876
+                },
+                {
+                    name: 'Zatracenie',
+                    year: 1876
+                },
+            ]
+        }
     },
     {
         id: 2,
         name: 'Wladyslaw\u00a0Reymont',
         adjectives: ['Chłopomania', 'Naturalizm'],
-        cardContent: ['Kroniki', 'wiejskich', 'dramatow']
+        cardContent: ['Kroniki', 'wiejskich', 'dramatow'],
+         info: {
+            authorInfo: ['KOBIELE WIELKIE, 7 MAJA 1867', 'KRONIKARZ, POWIEŚCIOPISARZ, NOBLISTA', 'MŁODA POLSKA'],
+            desciption: 'Historie zapisane w chłopskich dłoniach, w codziennym trudzie i odwiecznych obyczajach',
+            genres: ['POWIEŚCI', 'NOWELE', 'REPORTAŻE'],
+            books: [
+                {
+                    name: 'Chłopi',
+                    year: 1876
+                },
+                {
+                    name: 'Ziemia obiecana',
+                    year: 1876
+                },
+                {
+                    name: 'Komediantka',
+                    year: 1876
+                },
+                {
+                    name: 'Fermenty',
+                    year: 1876
+                },
+                {
+                    name: 'Pielgrzymka do Jasnej Góry',
+                    year: 1876
+                },
+                {
+                    name: 'Z ziemi chełmskiej',
+                    year: 1876
+                },
+            ]
+        }
     },
 ]
 const ProjectThree = () => {
@@ -283,86 +390,55 @@ const ProjectThree = () => {
         };
     });
 
-    const selectedIdRef = useRef(0);
-    const tl = useRef<gsap.core.Timeline | null>(null);
-    const t1 = useRef<gsap.core.Timeline | null>(null);
-    const t2 = useRef<gsap.core.Timeline | null>(null);
-    const t3 = useRef<gsap.core.Timeline | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+    const timelineRef = useRef<gsap.core.Timeline | null>(null);
 
     useGSAP(() => {
-        const onComplete = () => {
-            let selectedTl;
-            if(selectedIdRef.current === 0) {
-                selectedTl = t1.current;
-            } else if(selectedIdRef.current === 1) {
-                selectedTl = t2.current;
-            } else {
-                selectedTl = t3.current;
-            }
-            tl.current?.seek(0).pause();
-            currentTimeline.current?.seek(0).pause();
-            currentTimeline.current = selectedTl;
-            currentTimeline.current?.play();
-        }
+    const container = containerRef.current;
+    if (!container) return;
 
-        tl.current = gsap.timeline({ paused: true, onComplete });
-        t1.current = gsap.timeline({ paused: true });
-        t2.current = gsap.timeline({ paused: true });
-        t3.current = gsap.timeline({ paused: true });
+    const lists = Array.from(
+        container.querySelectorAll<HTMLUListElement>('[data-list-id]')
+    );
 
-        tl.current
-        .to(`.${styles.descriptionList}`, {
-            opacity: 0,
-            duration: 1,
+    const allItems = lists.flatMap((list) =>
+        Array.from(list.querySelectorAll('li'))
+    );
+
+    const outgoing = lists
+        .filter((list) => Number(list.dataset.listId) !== selectedItem)
+        .flatMap((list) => Array.from(list.querySelectorAll('li')));
+
+    const incoming = lists
+        .filter((list) => Number(list.dataset.listId) === selectedItem)
+        .flatMap((list) => Array.from(list.querySelectorAll('li')));
+
+
+    // Stop the previous timeline and any remaining item tweens.
+    timelineRef.current?.kill();
+
+    // Start the newly selected list hidden, even if it was partially
+    // visible during an interrupted transition back to this list.
+    gsap.set(incoming, { autoAlpha: 0, "--progress": 0 });
+
+    timelineRef.current = gsap.timeline()
+        .to(outgoing, {
+        autoAlpha: 0,
+        duration: 0.5,
+        ease: 'power1.out',
         })
+        .to(incoming, {
+        autoAlpha: 1,
+        "--progress": 1,
+        stagger: 0.1,
+        ease: 'power1.out',
+        });
 
-        t1.current
-        .set(`.${styles.headlineHeader}`, { rotate: 45 })
-        .to(`#WyspianskiInfo.${styles.descriptionList} div`, {
-            "--progress": 1,
-            stagger: {
-                amount: 0.5, // 1 sekunda łącznie rozdzielona między starty elementów
-            }
-        })
-
-        t2.current
-        .to(`#TetmayerInfo.${styles.descriptionList} div`, {
-            "--progress": 1,
-            stagger: {
-                amount: 0.5, // 1 sekunda łącznie rozdzielona między starty elementów
-            }
-        })
-
-        t3.current
-        .to(`#ReymontInfo.${styles.descriptionList} div`, {
-            "--progress": 1,
-            stagger: {
-                amount: 0.5, // 1 sekunda łącznie rozdzielona między starty elementów
-            }
-        })
-    }, []);
-
-    useGSAP(() => {
-        if (currentTimeline.current === null) {
-            selectedIdRef.current = selectedItem;
-            let selectedTl;
-            if(selectedIdRef.current === 0) {
-                selectedTl = t1.current;
-            } else if(selectedIdRef.current === 1) {
-                selectedTl = t2.current;
-            } else {
-                selectedTl = t3.current;
-            }
-            console.log(t1.current);
-            currentTimeline.current = selectedTl;
-            currentTimeline.current?.play();
-        } else if (selectedIdRef.current !== selectedItem){
-            console.log(t1.current);
-            selectedIdRef.current = selectedItem;
-            tl.current?.play();
-        }
+    return () => {
+        timelineRef.current?.kill();
+        gsap.killTweensOf(allItems);
+    };
     }, [selectedItem]);
-
 
     return (
         <section className={styles.section}>
@@ -375,25 +451,13 @@ const ProjectThree = () => {
                             <div>Kolekcja klasyki</div>
                             <div className={styles.headlineHeaderCursive}>{ITEMS.find((i) => i.id === selectedItem)?.name}</div>
                         </div>
-                        <div className={styles.description}>
-                            <div id='WyspianskiInfo' className={styles.descriptionList}>
-                                <div>Item 1</div>
-                                <div>Item 2</div>
-                                <div>Item 3</div>
-                                <div>Item 4</div>
-                            </div>
-                            <div id='TetmayerInfo' className={styles.descriptionList}>
-                                <div>Item 5</div>
-                                <div>Item 6</div>
-                                <div>Item 7</div>
-                                <div>Item 8</div>
-                            </div>
-                            <div id='ReymontInfo' className={styles.descriptionList}>
-                                <div>Item 9</div>
-                                <div>Item 10</div>
-                                <div>Item 11</div>
-                                <div>Item 12</div>
-                            </div>
+                        <div className={styles['list-container']} ref={containerRef}>
+                            {ITEMS.map((item, ind) => (
+                                <ul data-list-id={ind} key={`author-list-${ind}`}>
+                                    {/* {item.info.authorInfo.map((i) => (<div>{i}</div>))} */}
+                                    {item.info.books.map((i) => (<li>{i.name}</li>))}
+                                </ul>
+                            ))}
                         </div>
                     </div>
                     <div className={styles.buttons}>

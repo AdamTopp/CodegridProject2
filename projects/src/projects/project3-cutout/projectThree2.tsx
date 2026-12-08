@@ -31,7 +31,7 @@ interface Book {
 
 interface Info {
     authorInfo: string[],
-    desciption: string,
+    desciption: string[],
     genres: string[],
     books: Book[]
 }
@@ -52,7 +52,7 @@ const ITEMS: Item[] = [
         cardContent: ['Poezja', 'Polskiej', 'Natury'],
         info: {
             authorInfo: ['KRAKÓW, 15 STYCZNIA 1869r.', 'ARTYSTA TOTALNY, MALARZ, POETA', 'MŁODA POLSKA'],
-            desciption: 'Poezja utkana z szeptów liści, z wiedzy zebranej w korzeniach dawnych pokoleń',
+            desciption: ['Poezja utkana z szeptów liści,', 'z wiedzy zebranej w korzeniach dawnych pokoleń'],
             genres: ['DRAMATURGIA', 'LIRYKA', 'POEMATY'],
             books: [
                 {
@@ -89,7 +89,7 @@ const ITEMS: Item[] = [
         cardContent: ['Pejzarz', 'gorskiego', 'piekna'],
          info: {
             authorInfo: ['ZAKOPANE, 12 LUTEGO 1865', 'POETA, POWIEŚCIOPISARZ, DRAMATURG', 'MŁODA POLSKA'],
-            desciption: 'Wiersze malowane w cieniu górskich szczytów, w ciszy dolin i majestacie tatrzańskich turni',
+            desciption: ['Wiersze malowane w cieniu górskich szczytów,', 'w ciszy dolin i majestacie tatrzańskich turni'],
             genres: ['POEZJA', 'POWIEŚCI', 'DRAMATY'],
             books: [
                 {
@@ -126,7 +126,7 @@ const ITEMS: Item[] = [
         cardContent: ['Kroniki', 'wiejskich', 'dramatow'],
          info: {
             authorInfo: ['KOBIELE WIELKIE, 7 MAJA 1867', 'KRONIKARZ, POWIEŚCIOPISARZ, NOBLISTA', 'MŁODA POLSKA'],
-            desciption: 'Historie zapisane w chłopskich dłoniach, w codziennym trudzie i odwiecznych obyczajach',
+            desciption: ['Historie zapisane w chłopskich dłoniach,', 'w codziennym trudzie i odwiecznych obyczajach'],
             genres: ['POWIEŚCI', 'NOWELE', 'REPORTAŻE'],
             books: [
                 {
@@ -402,16 +402,28 @@ const ProjectThree = () => {
     );
 
     const allItems = lists.flatMap((list) =>
-        Array.from(list.querySelectorAll('li'))
+        Array.from(list.querySelectorAll(`${styles.authorVerse}`))
     );
 
     const outgoing = lists
         .filter((list) => Number(list.dataset.listId) !== selectedItem)
-        .flatMap((list) => Array.from(list.querySelectorAll('li')));
+        .flatMap((list) => Array.from(list.querySelectorAll(`.${styles.authorVerse}`)));
 
-    const incoming = lists
+    const incomingSecOne = lists
         .filter((list) => Number(list.dataset.listId) === selectedItem)
-        .flatMap((list) => Array.from(list.querySelectorAll('li')));
+        .flatMap((list) => Array.from(list.querySelectorAll(`.secOne .${styles.authorVerse}`)));
+
+    const incomingSecTwo = lists
+        .filter((list) => Number(list.dataset.listId) === selectedItem)
+        .flatMap((list) => Array.from(list.querySelectorAll(`.secTwo .${styles.authorVerse}`)));
+
+    const incomingSecThree = lists
+        .filter((list) => Number(list.dataset.listId) === selectedItem)
+        .flatMap((list) => Array.from(list.querySelectorAll(`.secThree.${styles.authorVerse}`)));
+
+    const incomingBooks = lists
+        .filter((list) => Number(list.dataset.listId) === selectedItem)
+        .flatMap((list) => Array.from(list.querySelectorAll(`li.${styles.authorVerse}`)));
 
 
     // Stop the previous timeline and any remaining item tweens.
@@ -419,20 +431,44 @@ const ProjectThree = () => {
 
     // Start the newly selected list hidden, even if it was partially
     // visible during an interrupted transition back to this list.
-    gsap.set(incoming, { autoAlpha: 0, "--progress": 0 });
+    gsap.set([...incomingBooks, ...incomingSecOne, ...incomingSecTwo, ...incomingSecThree], { autoAlpha: 0, "--progress": 0 });
 
+    const stepDuration = 0.85;
+    const stepDelay = 0.05;
     timelineRef.current = gsap.timeline()
         .to(outgoing, {
         autoAlpha: 0,
         duration: 0.5,
         ease: 'power1.out',
         })
-        .to(incoming, {
+        .to(incomingSecOne, {
         autoAlpha: 1,
         "--progress": 1,
-        stagger: 0.1,
+        duration: stepDuration,
+        stagger: stepDelay,
         ease: 'power1.out',
-        });
+        })
+        .to(incomingSecTwo, {
+        autoAlpha: 1,
+        "--progress": 1,
+        duration: stepDuration,
+        stagger: stepDelay,
+        ease: 'power1.out',
+        }, "-=0.75")
+        .to(incomingSecThree, {
+        autoAlpha: 1,
+        "--progress": 1,
+        duration: stepDuration,
+        stagger: stepDelay,
+        ease: 'power1.out',
+        }, "-=0.75")
+        .to(incomingBooks, {
+        autoAlpha: 1,
+        "--progress": 1,
+        duration: stepDuration,
+        stagger: stepDelay,
+        ease: 'power1.out',
+        }, "-=0.1");
 
     return () => {
         timelineRef.current?.kill();
@@ -451,12 +487,24 @@ const ProjectThree = () => {
                             <div>Kolekcja klasyki</div>
                             <div className={styles.headlineHeaderCursive}>{ITEMS.find((i) => i.id === selectedItem)?.name}</div>
                         </div>
-                        <div className={styles['list-container']} ref={containerRef}>
+                        <div className={styles.authorContainer} ref={containerRef}>
                             {ITEMS.map((item, ind) => (
-                                <ul data-list-id={ind} key={`author-list-${ind}`}>
-                                    {/* {item.info.authorInfo.map((i) => (<div>{i}</div>))} */}
-                                    {item.info.books.map((i) => (<li>{i.name}</li>))}
-                                </ul>
+                                <div data-list-id={ind} key={`author-list-${ind}`} className={`${styles.authorList}`}>
+                                    <div className={`${styles.authorInfo}`}>
+                                        <div className='secOne'>{item.info.authorInfo.map((i) => (<div className={`${styles.authorVerse}`}>{i}</div>))}</div>
+                                        <div className='secTwo'>
+                                            {item.info.desciption.map((i) => (
+                                                <div className={`${styles.authorVerse}`}>{i}</div>
+                                            ))}
+                                        </div>
+                                        <div className={`secThree ${styles.authorVerse}`}>
+                                            {item.info.genres.map((i) => (<span>{i}</span>))}
+                                        </div>
+                                    </div>
+                                    <ul>
+                                        {item.info.books.map((i) => (<li className={`${styles.authorVerse}`}>{i.name}</li>))}
+                                    </ul>
+                                </div>
                             ))}
                         </div>
                     </div>

@@ -78,7 +78,7 @@ const SvgFilters = () => {
                     <feDisplacementMap
                         in="blur"
                         in2="noise"
-                        scale="2"
+                        scale="0"
                         xChannelSelector="R"
                         yChannelSelector="G"
                     />

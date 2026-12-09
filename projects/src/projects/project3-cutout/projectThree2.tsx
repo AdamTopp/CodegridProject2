@@ -407,7 +407,7 @@ const ProjectThree = () => {
 
     const outgoing = lists
         .filter((list) => Number(list.dataset.listId) !== selectedItem)
-        .flatMap((list) => Array.from(list.querySelectorAll(`.${styles.authorVerse}`)));
+        .flatMap((list) => Array.from(list.querySelectorAll(`.${styles.authorProgress}`)));
 
     const incomingSecOne = lists
         .filter((list) => Number(list.dataset.listId) === selectedItem)
@@ -421,6 +421,10 @@ const ProjectThree = () => {
         .filter((list) => Number(list.dataset.listId) === selectedItem)
         .flatMap((list) => Array.from(list.querySelectorAll(`.secThree.${styles.authorVerse}`)));
 
+    const incomingDivider = lists
+        .filter((list) => Number(list.dataset.listId) === selectedItem)
+        .flatMap((list) => Array.from(list.querySelectorAll(`.${styles.authorDivider}`)));
+    
     const incomingBooks = lists
         .filter((list) => Number(list.dataset.listId) === selectedItem)
         .flatMap((list) => Array.from(list.querySelectorAll(`li.${styles.authorVerse}`)));
@@ -431,13 +435,17 @@ const ProjectThree = () => {
 
     // Start the newly selected list hidden, even if it was partially
     // visible during an interrupted transition back to this list.
-    gsap.set([...incomingBooks, ...incomingSecOne, ...incomingSecTwo, ...incomingSecThree], { autoAlpha: 0, "--progress": 0 });
+    gsap.set([...incomingBooks, ...incomingSecOne, ...incomingSecTwo, ...incomingSecThree, ...incomingDivider], { autoAlpha: 0, "--progress": 0 });
 
     const stepDuration = 0.85;
     const stepDelay = 0.05;
+
+    const bookDuration = 0.85;
+    const bookDelay = 0.1;
     timelineRef.current = gsap.timeline()
         .to(outgoing, {
         autoAlpha: 0,
+        "--progress": 0,
         duration: 0.5,
         ease: 'power1.out',
         })
@@ -465,10 +473,16 @@ const ProjectThree = () => {
         .to(incomingBooks, {
         autoAlpha: 1,
         "--progress": 1,
-        duration: stepDuration,
-        stagger: stepDelay,
+        duration: bookDuration,
+        stagger: 0.1,
         ease: 'power1.out',
-        }, "-=0.1");
+        }, "-=0.615")
+        .to(incomingDivider, {
+        autoAlpha: 1,
+        "--progress": 1,
+        duration: 1.5,
+        ease: 'power1.out',
+        }, "<");
 
     return () => {
         timelineRef.current?.kill();
@@ -491,18 +505,19 @@ const ProjectThree = () => {
                             {ITEMS.map((item, ind) => (
                                 <div data-list-id={ind} key={`author-list-${ind}`} className={`${styles.authorList}`}>
                                     <div className={`${styles.authorInfo}`}>
-                                        <div className='secOne'>{item.info.authorInfo.map((i) => (<div className={`${styles.authorVerse}`}>{i}</div>))}</div>
+                                        <div className='secOne'>{item.info.authorInfo.map((i) => (<div className={`${styles.authorVerse} ${styles.authorProgress}`}>{i}</div>))}</div>
                                         <div className='secTwo'>
                                             {item.info.desciption.map((i) => (
-                                                <div className={`${styles.authorVerse}`}>{i}</div>
+                                                <div className={`${styles.authorVerse} ${styles.authorProgress}`}>{i}</div>
                                             ))}
                                         </div>
-                                        <div className={`secThree ${styles.authorVerse}`}>
+                                        <div className={`secThree ${styles.authorVerse} ${styles.authorProgress}`}>
                                             {item.info.genres.map((i) => (<span>{i}</span>))}
                                         </div>
                                     </div>
                                     <ul>
-                                        {item.info.books.map((i) => (<li className={`${styles.authorVerse}`}>{i.name}</li>))}
+                                        <div className={`${styles.authorProgress} ${styles.authorDivider}`} />
+                                        {item.info.books.map((i) => (<li className={`${styles.authorVerse} ${styles.authorProgress}`}>{i.name}</li>))}
                                     </ul>
                                 </div>
                             ))}

@@ -483,17 +483,83 @@ $growScaleInside: 6;
     color: $main;
 
     &List {
-        grid-area: 1 / 1;
         display: flex;
         flex-direction: column;
-        gap: 0.5;
-        text-transform: uppercase;
-        opacity: 1;
+        gap: 0.5rem;
+    }
 
-        & > div {
-            --progress: 0;
-            opacity: var(--progress);
-            filter: blur(calc((1 - var(--progress)) * 3px));
+    &Birth {
+        font-family: "cormorant-infant", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 1.15rem;
+    }
+
+    &Time {
+        font-family: "cormorant-infant", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 1.25rem;
+    }
+
+    &Poem {
+        font-family: "cormorant-infant", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 1.25rem;
+        max-width: 300px;
+    }
+
+    &Header {
+        font-family: "kepler-3-condensed", sans-serif;
+        font-weight: 500;
+        font-style: italic;
+        font-size: 2.15rem;
+    }
+
+    &Book {
+        font-family: "kepler-3-condensed", sans-serif;
+        font-weight: 300;
+        font-style: italic;
+        font-size: 1.4rem;
+        display: flex;
+        align-items: center;
+
+        &Release {
+            font-family: "cormorant-infant", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 1.1rem;
+        }
+    }
+
+    &Category {
+        // font-family: "kepler-std-condensed", sans-serif;
+        // font-weight: 300;
+
+        font-family: "kepler-std", serif;
+        font-weight: 200;
+        font-style: italic;
+        font-size: 1.1rem;
+        display: flex;
+        margin-top: 2rem;
+
+        & span {
+            display: flex;
+            align-items: center;
+        }
+
+        & span:not(:first-child)::before {
+            // background-color: $main;
+            // border-radius: 50%;
+            // width: 4px;
+            // height: 4px;
+            display: flex;
+            align-items: center;
+            // transform: translateY(-50%);
+            line-height: 1;
+            content: '·';
+            margin: 0 0.4rem;
         }
     }
 }
@@ -530,4 +596,16 @@ $growScaleInside: 6;
         margin: 1rem 0;
         width: calc(100% * var(--progress));
     }
+}
+
+.test {
+    display: inline-block;
+    width: fit-content;
+}
+
+.line {
+    width: 100%;
+    height: 1px;
+    background-color: $main;
+    margin: 1.4rem 0;
 }

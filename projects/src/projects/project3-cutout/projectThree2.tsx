@@ -29,9 +29,15 @@ interface Book {
     year: number
 }
 
+interface AuthorInfo {
+    birth: string,
+    titles: string,
+    timePeriod: string,
+}
+
 interface Info {
-    authorInfo: string[],
-    desciption: string[],
+    authorInfo: AuthorInfo,
+    desciption: string,
     genres: string[],
     books: Book[]
 }
@@ -51,8 +57,12 @@ const ITEMS: Item[] = [
         adjectives: ['Symbolizm', 'Ludowość'],
         cardContent: ['Poezja', 'Polskiej', 'Natury'],
         info: {
-            authorInfo: ['KRAKÓW, 15 STYCZNIA 1869r.', 'ARTYSTA TOTALNY, MALARZ, POETA', 'MŁODA POLSKA'],
-            desciption: ['Poezja utkana z szeptów liści,', 'z wiedzy zebranej w korzeniach dawnych pokoleń'],
+            authorInfo: {
+                birth: 'Kraków, 15 Stycznia 1869r.',
+                titles: 'Artysta totalny, Malarz, Poeta',
+                timePeriod: 'Mloda Polska'
+            },
+            desciption: 'Poezja utkana z szeptow lisci, z\u00a0wiedzy zebranej w korzeniach dawnych pokolen',
             genres: ['DRAMATURGIA', 'LIRYKA', 'POEMATY'],
             books: [
                 {
@@ -88,8 +98,12 @@ const ITEMS: Item[] = [
         adjectives: ['Impresjonizm', 'Dekadentyzm'],
         cardContent: ['Pejzarz', 'gorskiego', 'piekna'],
          info: {
-            authorInfo: ['ZAKOPANE, 12 LUTEGO 1865', 'POETA, POWIEŚCIOPISARZ, DRAMATURG', 'MŁODA POLSKA'],
-            desciption: ['Wiersze malowane w cieniu górskich szczytów,', 'w ciszy dolin i majestacie tatrzańskich turni'],
+            authorInfo: {
+                birth: 'Zakopane, 12 Lutego 1865',
+                titles: 'Poeta, Powiesciopisarz, Dramaturg',
+                timePeriod: 'Mloda Polska'
+            },
+            desciption: 'Wiersze malowane w cieniu górskich szczytów, w ciszy dolin i majestacie tatrzańskich turni',
             genres: ['POEZJA', 'POWIEŚCI', 'DRAMATY'],
             books: [
                 {
@@ -125,8 +139,12 @@ const ITEMS: Item[] = [
         adjectives: ['Chłopomania', 'Naturalizm'],
         cardContent: ['Kroniki', 'wiejskich', 'dramatow'],
          info: {
-            authorInfo: ['KOBIELE WIELKIE, 7 MAJA 1867', 'KRONIKARZ, POWIEŚCIOPISARZ, NOBLISTA', 'MŁODA POLSKA'],
-            desciption: ['Historie zapisane w chłopskich dłoniach,', 'w codziennym trudzie i odwiecznych obyczajach'],
+            authorInfo: {
+                birth: 'Kobiele Wielkie, 7 Maja 1867',
+                titles: 'Kronikarz, Powiesciopisarz, Noblista',
+                timePeriod:  'Mloda Polska'
+            },
+            desciption: 'Historie zapisane w chłopskich dłoniach, w codziennym trudzie i odwiecznych obyczajach',
             genres: ['POWIEŚCI', 'NOWELE', 'REPORTAŻE'],
             books: [
                 {
@@ -411,7 +429,7 @@ const ProjectThree = () => {
 
     const incomingSecOne = lists
         .filter((list) => Number(list.dataset.listId) === selectedItem)
-        .flatMap((list) => Array.from(list.querySelectorAll(`.secOne .${styles.authorVerse}`)));
+        .flatMap((list) => [...Array.from(list.querySelectorAll(`.secOne .${styles.authorVerse}`)), list.querySelector(`.secOne .${styles.test} .${styles.authorVerse}`)]);
 
     const incomingSecTwo = lists
         .filter((list) => Number(list.dataset.listId) === selectedItem)
@@ -505,19 +523,29 @@ const ProjectThree = () => {
                             {ITEMS.map((item, ind) => (
                                 <div data-list-id={ind} key={`author-list-${ind}`} className={`${styles.authorList}`}>
                                     <div className={`${styles.authorInfo}`}>
-                                        <div className='secOne'>{item.info.authorInfo.map((i) => (<div className={`${styles.authorVerse} ${styles.authorProgress}`}>{i}</div>))}</div>
-                                        <div className='secTwo'>
-                                            {item.info.desciption.map((i) => (
-                                                <div className={`${styles.authorVerse} ${styles.authorProgress}`}>{i}</div>
-                                            ))}
+                                        <div className='secOne'>
+                                            <div className={styles.test}>
+                                                <div className={styles.line} />
+                                                <div className={`${styles.authorVerse} ${styles.authorProgress} ${styles.descriptionBirth}`}>{item.info.authorInfo.birth}</div>
+                                            </div>
+                                            <div className={`${styles.authorVerse} ${styles.authorProgress} ${styles.descriptionHeader}`}>{item.info.authorInfo.titles}</div>
+                                            <div className={`${styles.authorVerse} ${styles.authorProgress} ${styles.descriptionTime}`}>({item.info.authorInfo.timePeriod})</div>
                                         </div>
-                                        <div className={`secThree ${styles.authorVerse} ${styles.authorProgress}`}>
-                                            {item.info.genres.map((i) => (<span>{i}</span>))}
+                                        <div className='secTwo'>
+                                            <div className={`${styles.authorVerse} ${styles.authorProgress} ${styles.descriptionPoem}`}>{item.info.desciption}</div>
+                                        </div>
+                                        <div className={styles.test}>
+                                            <div className={`secThree ${styles.authorVerse} ${styles.authorProgress} ${styles.descriptionCategory}`}>
+                                                {item.info.genres.map((i) => (<span>{i}</span>))}
+                                            </div>
+                                            <div className={styles.line} />
                                         </div>
                                     </div>
                                     <ul>
-                                        <div className={`${styles.authorProgress} ${styles.authorDivider}`} />
-                                        {item.info.books.map((i) => (<li className={`${styles.authorVerse} ${styles.authorProgress}`}>{i.name}</li>))}
+                                        {item.info.books.map((i) => (<li className={`${styles.authorVerse} ${styles.authorProgress} ${styles.descriptionBook}`}>
+                                            {i.name}
+                                            <span className={styles.descriptionBookRelease}> — ({i.year})</span>
+                                        </li>))}
                                     </ul>
                                 </div>
                             ))}

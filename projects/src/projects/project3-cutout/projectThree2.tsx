@@ -194,14 +194,11 @@ const ProjectThree = () => {
     const radiusMid = 1 / 20; // 0 = no movement, 1 = full movement
     const radiusSmall = 1 / 6; // 0 = no movement, 1 = full movement
 
-    const blurRef = useRef(null);
     const xToRef = useRef<gsap.QuickToFunc>(null);
     const yToRef = useRef<gsap.QuickToFunc>(null);
     const xMidToRef = useRef<gsap.QuickToFunc>(null);
     const yMidToRef = useRef<gsap.QuickToFunc>(null);
     const openTimeline = useRef<gsap.core.Timeline | null>(null);
-
-    const currentTimeline = useRef<gsap.core.Timeline | null>(null);
 
     const selectId = (id: number) => {
         const xTo = xToRef.current;
@@ -459,7 +456,7 @@ const ProjectThree = () => {
     const stepDelay = 0.05;
 
     const bookDuration = 0.85;
-    const bookDelay = 0.1;
+
     timelineRef.current = gsap.timeline()
         .to(outgoing, {
         autoAlpha: 0,
@@ -525,7 +522,7 @@ const ProjectThree = () => {
                                     <div className={`${styles.authorInfo}`}>
                                         <div className='secOne'>
                                             <div className={styles.test}>
-                                                <div className={styles.line} />
+                                                <div className={`${styles.line} ${styles.lineTop}`} />
                                                 <div className={`${styles.authorVerse} ${styles.authorProgress} ${styles.descriptionBirth}`}>{item.info.authorInfo.birth}</div>
                                             </div>
                                             <div className={`${styles.authorVerse} ${styles.authorProgress} ${styles.descriptionHeader}`}>{item.info.authorInfo.titles}</div>
@@ -538,10 +535,10 @@ const ProjectThree = () => {
                                             <div className={`secThree ${styles.authorVerse} ${styles.authorProgress} ${styles.descriptionCategory}`}>
                                                 {item.info.genres.map((i) => (<span>{i}</span>))}
                                             </div>
-                                            <div className={styles.line} />
+                                            <div className={`${styles.line} ${styles.lineBot}`} />
                                         </div>
                                     </div>
-                                    <ul>
+                                    <ul className={styles.descriptionBookList}>
                                         {item.info.books.map((i) => (<li className={`${styles.authorVerse} ${styles.authorProgress} ${styles.descriptionBook}`}>
                                             {i.name}
                                             <span className={styles.descriptionBookRelease}> — ({i.year})</span>

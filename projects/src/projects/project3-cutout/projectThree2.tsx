@@ -7,6 +7,7 @@ import Logo from './tempLogo';
 import ShowText from './showText';
 import SvgFilters from './svgFilters';
 import { SplitText } from 'gsap/SplitText';
+import { LineSwitcher } from './LineSwitcher';
 
 gsap.registerPlugin(useGSAP, MotionPathPlugin, SplitText);
 
@@ -535,7 +536,8 @@ const ProjectThree = () => {
                     <div className={styles.headline}>
                         <div className={styles.headlineHeader}>
                             <div>Kolekcja klasyki</div>
-                            <div className={styles.headlineHeaderCursive}>{ITEMS.find((i) => i.id === selectedItem)?.name}</div>
+                            <LineSwitcher selectedId={selectedItem} />
+                            {/* <div className={styles.headlineHeaderCursive}>{ITEMS.find((i) => i.id === selectedItem)?.name}</div> */}
                         </div>
                         <div className={`${styles.line} ${styles.lineTop}`} />
                         <div className={styles.authorContainer} ref={containerRef}>

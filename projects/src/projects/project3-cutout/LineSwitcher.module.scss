@@ -1,0 +1,9 @@
+.window {
+  display: grid;      // all lines share one cell, so the box is as tall as the tallest line
+  overflow: hidden;   // clips lines while they slide in/out
+}
+
+.line {
+  grid-area: 1 / 1;
+  margin: 0;
+}

@@ -94,19 +94,21 @@ $growScaleInside: 6;
     justify-content: center;
     align-items: start;
     color: $main;
-    line-height: 1;
+    line-height: 0.9;
 
     &Header {
         display: flex;
         flex-direction: column;
         font-family: "Charis SIL", serif;
         font-style: normal;
-        font-size: 2.25rem;
+        font-size: 2.75rem;
+        font-family: "kepler-3-condensed", sans-serif;
+        font-weight: 200;
 
         &Cursive {
             font-family: "kepler-3-subhead-condensed", sans-serif;
             font-style: italic;
-            font-size: 5rem;
+            font-size: 5.5rem;
         }
     }
 }
@@ -124,6 +126,7 @@ $growScaleInside: 6;
 }
 
 .button {
+    transition: color 300ms ease-in-out, border-color 300ms ease-in-out;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -148,6 +151,7 @@ $growScaleInside: 6;
     }
 
     &Subtext {
+        transition: color 300ms ease-in-out;
         font-family: "Poppins", sans-serif;
         font-weight: 300;
         font-style: normal;
@@ -157,6 +161,20 @@ $growScaleInside: 6;
         color: rgba($main, 0.85);
         white-space: nowrap;
         letter-spacing: 2%;
+    }
+
+    &Index {
+        line-height: 1;
+        padding-top: 0.5rem;
+    }
+
+    // &:not(:hover), &:not(:hover) &Subtext {
+    //     color: rgba($main, 0.5);
+    //     border-color: rgba($main, 0.5);
+    // }
+    &[data-selected="false"], &[data-selected="false"] &Subtext {
+        color: rgba($main, 0.5);
+        border-color: rgba($main, 0.5);
     }
 }
 
@@ -210,7 +228,7 @@ $growScaleInside: 6;
     --rotate-small-deg: calc(var(--testingSmall) * -1);
     --text-outer: calc(var(--mask-width-base) * 0.725);
     --text-middle: calc(var(--mask-width-base) * 0.435);
-    --text-small: calc(var(--mask-width-base) * 0.3);
+    --text-small: calc(var(--mask-width-base) * 0.29);
 }
 
 .wrapper {
@@ -516,6 +534,7 @@ $fontScale: 1.1;
         font-style: italic;
         font-size: calc(2.15rem * $fontScale);
         width: fit-content;
+        margin: 0.2rem 0;
     }
 
     &Book {
@@ -526,14 +545,22 @@ $fontScale: 1.1;
         display: flex;
         align-items: center;
         transform-origin: left;
-        transform: translateY(calc((1 - var(--progress)) * -5px)) scale(calc(1 - ((1 - var(--progress)) * 0.05)));
+        gap: 0.3rem;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(calc((1 - var(--progress)) * -5px));
         will-change: transform;
 
+        &Separator {
+            width: 0.9rem;
+            height: 1px;
+            background-color: $main;
+        }
 
         &Release {
             font-family: "cormorant-infant", sans-serif;
             font-weight: 400;
-            font-style: normal;
+            font-style: italic;
             font-size: calc(1.1rem * $fontScale);
         }
 
@@ -631,6 +658,6 @@ $fontScale: 1.1;
     opacity: 0;
     visibility: hidden;
     transform-origin: left;
-    transform: translateY(calc((1 - var(--progress)) * -5px)) scale(calc(1 - ((1 - var(--progress)) * 0.05)));
+    transform: translateY(calc((1 - var(--progress)) * -5px));
     will-change: transform;
 }

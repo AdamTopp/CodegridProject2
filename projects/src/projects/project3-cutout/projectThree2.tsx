@@ -78,7 +78,7 @@ const ITEMS: Item[] = [
                     year: 1876
                 },
                 {
-                    name: 'Klątwa',
+                    name: 'Klatwa',
                     year: 1876
                 },
                 {
@@ -103,7 +103,7 @@ const ITEMS: Item[] = [
                 titles: 'Poeta, Powiesciopisarz, Dramaturg',
                 timePeriod: 'Mloda Polska'
             },
-            desciption: 'Wiersze malowane w cieniu górskich szczytów, w ciszy dolin i majestacie tatrzańskich turni',
+            desciption: 'Wiersze malowane w cieniu gorskich szczytow, w ciszy dolin i majestacie tatrzanskich turni',
             genres: ['POEZJA', 'POWIEŚCI', 'DRAMATY'],
             books: [
                 {
@@ -119,11 +119,11 @@ const ITEMS: Item[] = [
                     year: 1876
                 },
                 {
-                    name: 'Anioł Pański',
+                    name: 'Aniol Panski',
                     year: 1876
                 },
                 {
-                    name: 'Królowa Tatr',
+                    name: 'Krolowa Tatr',
                     year: 1876
                 },
                 {
@@ -144,11 +144,11 @@ const ITEMS: Item[] = [
                 titles: 'Kronikarz, Powiesciopisarz, Noblista',
                 timePeriod:  'Mloda Polska'
             },
-            desciption: 'Historie zapisane w chłopskich dłoniach, w codziennym trudzie i odwiecznych obyczajach',
+            desciption: 'Historie zapisane w chlopskich dloniach, w codziennym trudzie i odwiecznych obyczajach',
             genres: ['POWIEŚCI', 'NOWELE', 'REPORTAŻE'],
             books: [
                 {
-                    name: 'Chłopi',
+                    name: 'Chlopi',
                     year: 1876
                 },
                 {
@@ -164,11 +164,11 @@ const ITEMS: Item[] = [
                     year: 1876
                 },
                 {
-                    name: 'Pielgrzymka do Jasnej Góry',
+                    name: 'Pielgrzymka do Jasnej Gory',
                     year: 1876
                 },
                 {
-                    name: 'Z ziemi chełmskiej',
+                    name: 'Z ziemi chelmskiej',
                     year: 1876
                 },
             ]
@@ -484,7 +484,7 @@ const ProjectThree = () => {
             duration: stepDuration,
             stagger: stepDelay,
             ease: 'power1.out',
-        }, 0.15);
+        }, 0.1);
 
     const categoriesTL = gsap.timeline()
         .to(incomingCategories, {
@@ -506,13 +506,12 @@ const ProjectThree = () => {
             duration: stepDuration,
             stagger: stepDelay,
             ease: 'power1.out',
-        }, 0.4);
+        }, 0.35);
 
 
     timelineRef.current = gsap.timeline()
         .to(outgoing, {
         autoAlpha: 0,
-        // "--progress": 0,
         duration: 0.5,
         ease: 'power1.out',
         })
@@ -561,7 +560,8 @@ const ProjectThree = () => {
                                         </div>
                                         {item.info.books.map((i) => (<li className={`${styles.authorVerse} ${styles.progress} ${styles.descriptionBook}`}>
                                             {i.name}
-                                            <span className={styles.descriptionBookRelease}> — ({i.year})</span>
+                                            <span className={styles.descriptionBookSeparator} />
+                                            <span className={styles.descriptionBookRelease}>({i.year})</span>
                                         </li>))}
                                     </ul>
                                 </div>
@@ -570,9 +570,9 @@ const ProjectThree = () => {
                     </div>
                     <div className={styles.buttons}>
                         {ITEMS.map((el, ind) => (
-                            <div className={styles.button} onMouseEnter={() => selectId(ind)} onClick={() => handleMouseDown()}>
+                            <div className={styles.button} onMouseEnter={() => selectId(ind)} onClick={() => handleMouseDown()} data-selected={selectedItem === ind}>
                                 <span className={styles.buttonContent}>
-                                    <span className={styles.buttonSubtext}>0{ind+1}.</span>
+                                    <span className={`${styles.buttonSubtext} ${styles.buttonIndex}`}>0{ind+1}.</span>
                                     <span className={styles.buttonName}>{el.name}</span>
                                 </span>
                                 <span className={styles.buttonSubtext}>{el.adjectives.join(', ')}</span>

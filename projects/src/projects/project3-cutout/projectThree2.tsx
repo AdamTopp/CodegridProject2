@@ -201,11 +201,12 @@ const ProjectThree = () => {
     const openTimeline = useRef<gsap.core.Timeline | null>(null);
 
     const selectId = (id: number) => {
+        const tl = openTimeline.current;
         const xTo = xToRef.current;
         const yTo = yToRef.current;
         const xMidTo = xMidToRef.current;
         const yMidTo = yMidToRef.current;
-        if(!isExpanded.current && xTo && yTo && xMidTo && yMidTo && id !== selectedItem) {
+        if(!isExpanded.current && xTo && yTo && xMidTo && yMidTo && id !== selectedItem && !tl?.isActive()) {
             xTo(50)
             yTo(50)
             xMidTo(50)
@@ -306,7 +307,7 @@ const ProjectThree = () => {
         const tl = gsap.timeline({
             paused: true,
             defaults: {
-                ease: "power3.inOut"
+                ease: "power3.inOut",
             }
         });
 
@@ -417,31 +418,25 @@ const ProjectThree = () => {
     );
 
     const allItems = lists.flatMap((list) =>
-        Array.from(list.querySelectorAll(`${styles.authorVerse}`))
+        Array.from(list.querySelectorAll(`.${styles.progress}`))
     );
 
     const outgoing = lists
         .filter((list) => Number(list.dataset.listId) !== selectedItem)
-        .flatMap((list) => Array.from(list.querySelectorAll(`.${styles.authorProgress}`)));
+        .flatMap((list) => Array.from(list.querySelectorAll(`.${styles.progress}`)));
 
-    const incomingSecOne = lists
-        .filter((list) => Number(list.dataset.listId) === selectedItem)
-        .flatMap((list) => [...Array.from(list.querySelectorAll(`.secOne .${styles.authorVerse}`)), list.querySelector(`.secOne .${styles.test} .${styles.authorVerse}`)]);
+    const incomingList = lists
+        .filter((list) => Number(list.dataset.listId) === selectedItem);
 
-    const incomingSecTwo = lists
-        .filter((list) => Number(list.dataset.listId) === selectedItem)
-        .flatMap((list) => Array.from(list.querySelectorAll(`.secTwo .${styles.authorVerse}`)));
+    const incomingHeader = incomingList[0].querySelector(`.${styles.sectionHeader}`);
+    const topLineWidth = incomingList[0].querySelector(`.${styles.descriptionBirth}`)?.getBoundingClientRect().width;
+    const incomingSecTwo = incomingList[0].querySelectorAll(`.secTwo .${styles.authorVerse}`);
 
-    const incomingSecThree = lists
-        .filter((list) => Number(list.dataset.listId) === selectedItem)
-        .flatMap((list) => Array.from(list.querySelectorAll(`.secThree.${styles.authorVerse}`)));
-
-    const incomingDivider = lists
-        .filter((list) => Number(list.dataset.listId) === selectedItem)
-        .flatMap((list) => Array.from(list.querySelectorAll(`.${styles.authorDivider}`)));
+    const incomingCategories = incomingList[0].querySelectorAll(`.${styles.descriptionCategory} span`);
+    const incomingLineBot = incomingList[0].querySelector(`.${styles.lineBot}.${styles.progress}`);
+    const incomingLineTop = incomingList[0].querySelector(`.${styles.lineTop}`);
     
-    const incomingBooks = lists
-        .filter((list) => Number(list.dataset.listId) === selectedItem)
+    const incomingBooks = incomingList
         .flatMap((list) => Array.from(list.querySelectorAll(`li.${styles.authorVerse}`)));
 
 
@@ -450,54 +445,65 @@ const ProjectThree = () => {
 
     // Start the newly selected list hidden, even if it was partially
     // visible during an interrupted transition back to this list.
-    gsap.set([...incomingBooks, ...incomingSecOne, ...incomingSecTwo, ...incomingSecThree, ...incomingDivider], { autoAlpha: 0, "--progress": 0 });
+    gsap.set([...incomingBooks, incomingHeader, ...incomingSecTwo, ...incomingCategories, incomingLineBot, incomingLineTop], { autoAlpha: 0, "--progress": 0 });
 
     const stepDuration = 0.85;
     const stepDelay = 0.05;
 
-    const bookDuration = 0.85;
+    const headerTL = gsap.timeline()
+        .to(`.${styles.lineTop}`, {
+            width: topLineWidth,
+            duration: 0.9,
+            ease: 'power1.out',
+        })
+        .to(incomingHeader, {
+            autoAlpha: 1,
+            "--progress": 1,
+            duration: stepDuration,
+            stagger: stepDelay,
+            ease: 'power1.out',
+        }, 0)
+        .to(incomingSecTwo, {
+            autoAlpha: 1,
+            "--progress": 1,
+            duration: stepDuration,
+            stagger: stepDelay,
+            ease: 'power1.out',
+        }, 0.15);
+
+    const categoriesTL = gsap.timeline()
+        .to(incomingCategories, {
+            autoAlpha: 1,
+            "--progress": 1,
+            duration: 1.15,
+            stagger: 0.2,
+            ease: 'power1.out',
+        }, 0)
+        .to(incomingLineBot, {
+            autoAlpha: 1,
+            "--progress": 1,
+            duration: 1.15,
+            ease: 'power1.out',
+        }, 0)
+        .to(incomingBooks, {
+            autoAlpha: 1,
+            "--progress": 1,
+            duration: 0.9,
+            stagger: 0.2,
+            ease: 'power1.out',
+        }, 1);
+
 
     timelineRef.current = gsap.timeline()
         .to(outgoing, {
         autoAlpha: 0,
-        "--progress": 0,
+        // "--progress": 0,
         duration: 0.5,
         ease: 'power1.out',
         })
-        .to(incomingSecOne, {
-        autoAlpha: 1,
-        "--progress": 1,
-        duration: stepDuration,
-        stagger: stepDelay,
-        ease: 'power1.out',
-        })
-        .to(incomingSecTwo, {
-        autoAlpha: 1,
-        "--progress": 1,
-        duration: stepDuration,
-        stagger: stepDelay,
-        ease: 'power1.out',
-        }, "-=0.75")
-        .to(incomingSecThree, {
-        autoAlpha: 1,
-        "--progress": 1,
-        duration: stepDuration,
-        stagger: stepDelay,
-        ease: 'power1.out',
-        }, "-=0.75")
-        .to(incomingBooks, {
-        autoAlpha: 1,
-        "--progress": 1,
-        duration: bookDuration,
-        stagger: 0.1,
-        ease: 'power1.out',
-        }, "-=0.615")
-        .to(incomingDivider, {
-        autoAlpha: 1,
-        "--progress": 1,
-        duration: 1.5,
-        ease: 'power1.out',
-        }, "<");
+        .add(headerTL, 0)
+        .add(categoriesTL, 0.6)
+        
 
     return () => {
         timelineRef.current?.kill();
@@ -516,30 +522,28 @@ const ProjectThree = () => {
                             <div>Kolekcja klasyki</div>
                             <div className={styles.headlineHeaderCursive}>{ITEMS.find((i) => i.id === selectedItem)?.name}</div>
                         </div>
+                        <div className={`${styles.line} ${styles.lineTop}`} />
                         <div className={styles.authorContainer} ref={containerRef}>
                             {ITEMS.map((item, ind) => (
                                 <div data-list-id={ind} key={`author-list-${ind}`} className={`${styles.authorList}`}>
                                     <div className={`${styles.authorInfo}`}>
-                                        <div className='secOne'>
-                                            <div className={styles.test}>
-                                                <div className={`${styles.line} ${styles.lineTop}`} />
-                                                <div className={`${styles.authorVerse} ${styles.authorProgress} ${styles.descriptionBirth}`}>{item.info.authorInfo.birth}</div>
-                                            </div>
-                                            <div className={`${styles.authorVerse} ${styles.authorProgress} ${styles.descriptionHeader}`}>{item.info.authorInfo.titles}</div>
-                                            <div className={`${styles.authorVerse} ${styles.authorProgress} ${styles.descriptionTime}`}>({item.info.authorInfo.timePeriod})</div>
+                                        <div className={`${styles.sectionHeader} ${styles.progress}`}>
+                                            <div className={`${styles.descriptionBirth}`}>{item.info.authorInfo.birth}</div>
+                                            <div className={`${styles.descriptionHeader}`}>{item.info.authorInfo.titles}</div>
+                                            <div className={`${styles.descriptionTime}`}>({item.info.authorInfo.timePeriod})</div>
                                         </div>
                                         <div className='secTwo'>
-                                            <div className={`${styles.authorVerse} ${styles.authorProgress} ${styles.descriptionPoem}`}>{item.info.desciption}</div>
-                                        </div>
-                                        <div className={styles.test}>
-                                            <div className={`secThree ${styles.authorVerse} ${styles.authorProgress} ${styles.descriptionCategory}`}>
-                                                {item.info.genres.map((i) => (<span>{i}</span>))}
-                                            </div>
-                                            <div className={`${styles.line} ${styles.lineBot}`} />
+                                            <div className={`${styles.authorVerse} ${styles.progress} ${styles.descriptionPoem}`}>{item.info.desciption}</div>
                                         </div>
                                     </div>
                                     <ul className={styles.descriptionBookList}>
-                                        {item.info.books.map((i) => (<li className={`${styles.authorVerse} ${styles.authorProgress} ${styles.descriptionBook}`}>
+                                        <div className={styles.lineWrapper}>
+                                            <div className={`${styles.descriptionCategory}`}>
+                                                {item.info.genres.map((i) => (<span className={`${styles.progress}`}>{i}</span>))}
+                                            </div>
+                                            <div className={`${styles.progress} ${styles.line} ${styles.lineBot}`} />
+                                        </div>
+                                        {item.info.books.map((i) => (<li className={`${styles.authorVerse} ${styles.progress} ${styles.descriptionBook}`}>
                                             {i.name}
                                             <span className={styles.descriptionBookRelease}> — ({i.year})</span>
                                         </li>))}

@@ -101,12 +101,12 @@ $growScaleInside: 6;
         flex-direction: column;
         font-family: "Charis SIL", serif;
         font-style: normal;
-        font-size: 4rem;
+        font-size: 2.25rem;
 
         &Cursive {
             font-family: "kepler-3-subhead-condensed", sans-serif;
             font-style: italic;
-            font-size: 7rem;
+            font-size: 5rem;
         }
     }
 }
@@ -474,23 +474,19 @@ $growScaleInside: 6;
     height: 0;
 }
 
+$fontScale: 1.1;
+
 .description {
     display: grid;
     place-items: center;
     color: $main;
-
-    &List {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-    }
 
     &Birth {
         filter: blur(calc((1 - var(--progress)) * 5px));
         font-family: "cormorant-infant", sans-serif;
         font-weight: 400;
         font-style: normal;
-        font-size: 1.15rem;
+        font-size: calc(1.15rem * $fontScale);
         width: fit-content;
     }
 
@@ -499,7 +495,7 @@ $growScaleInside: 6;
         font-family: "cormorant-infant", sans-serif;
         font-weight: 400;
         font-style: normal;
-        font-size: 1.25rem;
+        font-size: calc(1.25rem * $fontScale);
     }
 
     &Poem {
@@ -507,9 +503,10 @@ $growScaleInside: 6;
         font-family: "cormorant-infant", sans-serif;
         font-weight: 400;
         font-style: normal;
-        font-size: 1.25rem;
+        font-size: calc(1.25rem * $fontScale);
         max-width: 300px;
-        transform: translateY(calc((1 - var(--progress)) * -5px));
+        transform-origin: left;
+        transform: translateY(calc((1 - var(--progress)) * -5px)) scale(calc(1 - ((1 - var(--progress)) * 0.05)));
     }
 
     &Header {
@@ -517,7 +514,7 @@ $growScaleInside: 6;
         font-family: "kepler-3-condensed", sans-serif;
         font-weight: 500;
         font-style: italic;
-        font-size: 2.15rem;
+        font-size: calc(2.15rem * $fontScale);
         width: fit-content;
     }
 
@@ -525,10 +522,11 @@ $growScaleInside: 6;
         font-family: "kepler-3-condensed", sans-serif;
         font-weight: 300;
         font-style: italic;
-        font-size: 1.4rem;
+        font-size: calc(1.4rem * $fontScale);
         display: flex;
         align-items: center;
-        transform: translateY(calc((1 - var(--progress)) * -5px));
+        transform-origin: left;
+        transform: translateY(calc((1 - var(--progress)) * -5px)) scale(calc(1 - ((1 - var(--progress)) * 0.05)));
         will-change: transform;
 
 
@@ -536,13 +534,14 @@ $growScaleInside: 6;
             font-family: "cormorant-infant", sans-serif;
             font-weight: 400;
             font-style: normal;
-            font-size: 1.1rem;
+            font-size: calc(1.1rem * $fontScale);
         }
 
         &List {
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
+            margin-top: 3rem;
         }
     }
 
@@ -552,9 +551,8 @@ $growScaleInside: 6;
         font-family: "kepler-std", serif;
         font-weight: 200;
         font-style: italic;
-        font-size: 1.1rem;
+        font-size: calc(1.1rem * $fontScale);
         display: flex;
-        margin-top: 2rem;
 
         & span {
             display: flex;
@@ -589,9 +587,9 @@ $growScaleInside: 6;
     }
 
     &Verse {
-        filter: blur(calc((1 - var(--progress)) * 5px));
-        opacity: 0;
-        visibility: hidden;
+        // filter: blur(calc((1 - var(--progress)) * 5px));
+        // opacity: 0;
+        // visibility: hidden;
         list-style: none;
     }
 }
@@ -606,13 +604,15 @@ $growScaleInside: 6;
     background-color: $main;
 
     &Top {
-        margin: 1.4rem 0;
+        width: 300px;
+        margin: 1rem 0 1.4rem 0;
     }
 
     &Bot {
-        width: calc(100% * var(--progress));
-        opacity: calc(100% * var(--progress));
-        filter: blur(calc((1 - var(--progress)) * 5px));
+        // width: calc(100% * var(--progress));
+        // opacity: calc(100% * var(--progress));
+        // filter: blur(calc((1 - var(--progress)) * 5px));
+        // width: 300px;
         margin: 0.85rem 0;
     }
 }
@@ -624,4 +624,13 @@ $growScaleInside: 6;
 .sectionHeader {
     opacity: 0;
     visibility: hidden;
+}
+
+.testLine {
+    filter: blur(calc((1 - var(--progress)) * 5px));
+    opacity: 0;
+    visibility: hidden;
+    transform-origin: left;
+    transform: translateY(calc((1 - var(--progress)) * -5px)) scale(calc(1 - ((1 - var(--progress)) * 0.05)));
+    will-change: transform;
 }

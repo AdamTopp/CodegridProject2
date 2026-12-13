@@ -99,7 +99,7 @@ const ITEMS: Item[] = [
         cardContent: ['Pejzarz', 'gorskiego', 'piekna'],
          info: {
             authorInfo: {
-                birth: 'Zakopane, 12 Lutego 1865',
+                birth: 'Zakopane, 12 Lutego 1865r.',
                 titles: 'Poeta, Powiesciopisarz, Dramaturg',
                 timePeriod: 'Mloda Polska'
             },
@@ -140,7 +140,7 @@ const ITEMS: Item[] = [
         cardContent: ['Kroniki', 'wiejskich', 'dramatow'],
          info: {
             authorInfo: {
-                birth: 'Kobiele Wielkie, 7 Maja 1867',
+                birth: 'Kobiele Wielkie, 7 Maja 1867r.',
                 titles: 'Kronikarz, Powiesciopisarz, Noblista',
                 timePeriod:  'Mloda Polska'
             },
@@ -199,6 +199,7 @@ const ProjectThree = () => {
     const xMidToRef = useRef<gsap.QuickToFunc>(null);
     const yMidToRef = useRef<gsap.QuickToFunc>(null);
     const openTimeline = useRef<gsap.core.Timeline | null>(null);
+    const splitsRef = useRef<SplitText[]>([]);
 
     const selectId = (id: number) => {
         const tl = openTimeline.current;
@@ -408,10 +409,25 @@ const ProjectThree = () => {
 
   const containerRef = useRef<HTMLDivElement>(null);
     const timelineRef = useRef<gsap.core.Timeline | null>(null);
+    useGSAP(() => {
+        const els = gsap.utils.toArray<HTMLElement>(`.${styles.descriptionPoem}`); // scoped to containerRef
+
+        splitsRef.current = els.map((el) =>
+            SplitText.create(el, { type: 'lines', linesClass: `${styles.progress} ${styles.testLine}` })
+        );
+
+
+        return () => {
+            splitsRef.current.forEach((s) => s.revert());
+            splitsRef.current = [];
+        };
+    }, [])
 
     useGSAP(() => {
     const container = containerRef.current;
-    if (!container) return;
+    const splits = splitsRef.current;
+    
+    if (!container || !splits) return;
 
     const lists = Array.from(
         container.querySelectorAll<HTMLUListElement>('[data-list-id]')
@@ -429,13 +445,13 @@ const ProjectThree = () => {
         .filter((list) => Number(list.dataset.listId) === selectedItem);
 
     const incomingHeader = incomingList[0].querySelector(`.${styles.sectionHeader}`);
-    const topLineWidth = incomingList[0].querySelector(`.${styles.descriptionBirth}`)?.getBoundingClientRect().width;
-    const incomingSecTwo = incomingList[0].querySelectorAll(`.secTwo .${styles.authorVerse}`);
+    const lineWidth = incomingList[0].querySelector(`.${styles.descriptionCategory}`)?.getBoundingClientRect().width;
+    // const incomingSecTwo = incomingList[0].querySelector(`.secTwo .${styles.authorVerse}`);
 
     const incomingCategories = incomingList[0].querySelectorAll(`.${styles.descriptionCategory} span`);
-    const incomingLineBot = incomingList[0].querySelector(`.${styles.lineBot}.${styles.progress}`);
+    const incomingLineBot = incomingList[0].querySelector(`.${styles.lineBot}`);
     const incomingLineTop = incomingList[0].querySelector(`.${styles.lineTop}`);
-    
+    const incomingPoemLines = splits[selectedItem]?.lines;
     const incomingBooks = incomingList
         .flatMap((list) => Array.from(list.querySelectorAll(`li.${styles.authorVerse}`)));
 
@@ -445,14 +461,13 @@ const ProjectThree = () => {
 
     // Start the newly selected list hidden, even if it was partially
     // visible during an interrupted transition back to this list.
-    gsap.set([...incomingBooks, incomingHeader, ...incomingSecTwo, ...incomingCategories, incomingLineBot, incomingLineTop], { autoAlpha: 0, "--progress": 0 });
-
+    gsap.set([...incomingBooks, incomingHeader, ...incomingPoemLines, ...incomingCategories, incomingLineBot, incomingLineTop], { autoAlpha: 0, "--progress": 0 });
     const stepDuration = 0.85;
-    const stepDelay = 0.05;
+    const stepDelay = 0.06;
 
     const headerTL = gsap.timeline()
         .to(`.${styles.lineTop}`, {
-            width: topLineWidth,
+            width: lineWidth,
             duration: 0.9,
             ease: 'power1.out',
         })
@@ -463,7 +478,7 @@ const ProjectThree = () => {
             stagger: stepDelay,
             ease: 'power1.out',
         }, 0)
-        .to(incomingSecTwo, {
+        .to(incomingPoemLines, {
             autoAlpha: 1,
             "--progress": 1,
             duration: stepDuration,
@@ -476,7 +491,7 @@ const ProjectThree = () => {
             autoAlpha: 1,
             "--progress": 1,
             duration: 1.15,
-            stagger: 0.2,
+            // stagger: 0.2,
             ease: 'power1.out',
         }, 0)
         .to(incomingLineBot, {
@@ -488,10 +503,10 @@ const ProjectThree = () => {
         .to(incomingBooks, {
             autoAlpha: 1,
             "--progress": 1,
-            duration: 0.9,
-            stagger: 0.2,
+            duration: stepDuration,
+            stagger: stepDelay,
             ease: 'power1.out',
-        }, 1);
+        }, 0.4);
 
 
     timelineRef.current = gsap.timeline()
@@ -502,7 +517,7 @@ const ProjectThree = () => {
         ease: 'power1.out',
         })
         .add(headerTL, 0)
-        .add(categoriesTL, 0.6)
+        .add(categoriesTL, 0)
         
 
     return () => {
@@ -510,6 +525,7 @@ const ProjectThree = () => {
         gsap.killTweensOf(allItems);
     };
     }, [selectedItem]);
+
 
     return (
         <section className={styles.section}>
@@ -533,7 +549,7 @@ const ProjectThree = () => {
                                             <div className={`${styles.descriptionTime}`}>({item.info.authorInfo.timePeriod})</div>
                                         </div>
                                         <div className='secTwo'>
-                                            <div className={`${styles.authorVerse} ${styles.progress} ${styles.descriptionPoem}`}>{item.info.desciption}</div>
+                                            <div className={`${styles.descriptionPoem}`}>{item.info.desciption}</div>
                                         </div>
                                     </div>
                                     <ul className={styles.descriptionBookList}>

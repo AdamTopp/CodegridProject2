@@ -65,7 +65,7 @@ const ITEMS: Item[] = [
                 titles: 'Artysta totalny, Malarz, Poeta',
                 timePeriod: 'Mloda Polska'
             },
-            desciption: 'Poezja utkana z szeptow lisci, z\u00a0wiedzy zebranej w korzeniach dawnych pokolen',
+            desciption: 'Poezja utkana z szeptow lisci, z wiedzy zebranej w korzeniach dawnych pokolen',
             genres: ['dramaturgia', 'liryka', 'poematy'],
             books: [
                 {
@@ -203,20 +203,23 @@ const ProjectThree = () => {
     const yMidToRef = useRef<gsap.QuickToFunc>(null);
     const openTimeline = useRef<gsap.core.Timeline | null>(null);
     const splitsRef = useRef<SplitText[]>([]);
+   const lenisRef = useRef<Lenis | null>(null);
 
 
     useEffect(() => {
-    const lenis = new Lenis({ autoRaf: false });
-
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0); // avoid GSAP "catching up" and causing jumps
-
-    return () => {
-        gsap.ticker.remove(tick);
-        lenis.destroy();
-    };
+        window.scrollTo({ top: 0, behavior: 'instant' })
+        const lenis = new Lenis({ autoRaf: false });
+        const tick = (time: number) => lenis.raf(time * 1000);
+        gsap.ticker.add(tick);
+        gsap.ticker.lagSmoothing(0); // avoid GSAP "catching up" and causing jumps
+        lenis.stop();
+        lenisRef.current = lenis;
+        return () => {
+            gsap.ticker.remove(tick);
+            lenis.destroy();
+        };
     }, []);
+
     const selectId = (id: number) => {
         const tl = openTimeline.current;
         const xTo = xToRef.current;
@@ -237,9 +240,10 @@ const ProjectThree = () => {
 
         if (!tl) return;
 
-        if (isExpanded.current) {
+        if (isExpanded.current && window.scrollY === 0) {
             tl.reverse();
             isExpanded.current = false;
+             lenisRef.current?.stop()
         } else {
             tl.play();
             isExpanded.current = true;
@@ -323,6 +327,7 @@ const ProjectThree = () => {
 
         const tl = gsap.timeline({
             paused: true,
+            onComplete: () => { console.log('Ehh?'); lenisRef.current?.start() },
             defaults: {
                 ease: "power3.inOut",
             }
@@ -421,7 +426,7 @@ const ProjectThree = () => {
                 ref.removeEventListener("mousedown", handleMouseDown);
             }
         };
-    });
+    }, []);
 
   const containerRef = useRef<HTMLDivElement>(null);
     const timelineRef = useRef<gsap.core.Timeline | null>(null);

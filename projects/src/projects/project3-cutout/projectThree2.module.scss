@@ -11,6 +11,22 @@ $mainDark: rgb(233, 212, 212);
 $growScaleOuter: 3.25;
 $growScaleInside: 6;
 
+:root {
+  --text-scale: 1;
+}
+
+@media (width < 1450px) or (height < 1050px) {
+  :root {
+    --text-scale: 0.85;
+  }
+}
+
+@media (width < 1230px) or (height < 850px) {
+  :root {
+    --text-scale: 0.65;
+  }
+}
+
 .content {
     position: absolute;
     height: 100%;
@@ -101,14 +117,14 @@ $growScaleInside: 6;
         flex-direction: column;
         font-family: "Charis SIL", serif;
         font-style: normal;
-        font-size: 2.75rem;
+        font-size: calc(2.75rem * var(--text-scale));
         font-family: "kepler-3-condensed", sans-serif;
         font-weight: 200;
 
         &Cursive {
             font-family: "kepler-3-subhead-condensed", sans-serif;
             font-style: italic;
-            font-size: 5.5rem;
+            font-size: calc(5.5rem * var(--text-scale));
             line-height: 1;
         }
     }
@@ -131,12 +147,12 @@ $growScaleInside: 6;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 0;
+    padding: calc(1rem * var(--text-scale)) 0;
     width: 100%;
     font-family: "kepler-3-subhead-condensed", sans-serif;
     font-weight: 400;
     font-style: italic;
-    font-size: 2.4rem;
+    font-size: calc(2.4rem * var(--text-scale));
     color: $main;
     border-bottom: 1px solid $main;
     letter-spacing: -1.5%;
@@ -156,7 +172,7 @@ $growScaleInside: 6;
         font-family: "Poppins", sans-serif;
         font-weight: 300;
         font-style: normal;
-        font-size: 1rem;
+        font-size: calc(1rem * var(--text-scale));
         font-style: normal;
         text-transform: uppercase;
         color: rgba($main, 0.85);
@@ -506,7 +522,7 @@ $fontScale: 1.1;
         font-family: "cormorant-infant", sans-serif;
         font-weight: 400;
         font-style: normal;
-        font-size: calc(1.15rem * $fontScale);
+        font-size: calc(1.15rem * $fontScale * var(--text-scale));
         width: fit-content;
     }
 
@@ -515,7 +531,7 @@ $fontScale: 1.1;
         font-family: "cormorant-infant", sans-serif;
         font-weight: 400;
         font-style: normal;
-        font-size: calc(1.25rem * $fontScale);
+        font-size: calc(1.25rem * $fontScale * var(--text-scale));
     }
 
     &Poem {
@@ -523,7 +539,7 @@ $fontScale: 1.1;
         font-family: "cormorant-infant", sans-serif;
         font-weight: 400;
         font-style: normal;
-        font-size: calc(1.25rem * $fontScale);
+        font-size: calc(1.25rem * $fontScale * var(--text-scale));
         max-width: 300px;
         transform-origin: left;
         transform: translateY(calc((1 - var(--progress)) * -5px)) scale(calc(1 - ((1 - var(--progress)) * 0.05)));
@@ -534,7 +550,7 @@ $fontScale: 1.1;
         font-family: "kepler-3-condensed", sans-serif;
         font-weight: 500;
         font-style: italic;
-        font-size: calc(2.15rem * $fontScale);
+        font-size: calc(2.15rem * $fontScale * var(--text-scale));
         width: fit-content;
         margin: 0.4rem 0;
     }
@@ -543,7 +559,7 @@ $fontScale: 1.1;
         font-family: "kepler-3-condensed", sans-serif;
         font-weight: 300;
         font-style: italic;
-        font-size: calc(1.4rem * $fontScale);
+        font-size: calc(1.4rem * $fontScale * var(--text-scale));
         display: flex;
         align-items: center;
         transform-origin: left;
@@ -563,7 +579,7 @@ $fontScale: 1.1;
             font-family: "cormorant-infant", sans-serif;
             font-weight: 400;
             font-style: italic;
-            font-size: calc(1.1rem * $fontScale);
+            font-size: calc(1.1rem * $fontScale * var(--text-scale));
         }
 
         &List {
@@ -581,7 +597,7 @@ $fontScale: 1.1;
         font-weight: 300;
         font-style: italic;
         text-transform: capitalize;
-        font-size: calc(1.4rem * $fontScale);
+        font-size: calc(1.4rem * $fontScale * var(--text-scale));
         display: flex;
 
         & span {
@@ -639,6 +655,7 @@ $fontScale: 1.1;
     }
 
     &Bot {
+        opacity: 0;
         // width: calc(100% * var(--progress));
         // opacity: calc(100% * var(--progress));
         // filter: blur(calc((1 - var(--progress)) * 5px));

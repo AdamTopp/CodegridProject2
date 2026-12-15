@@ -36,7 +36,7 @@ const BookSection = () => {
         gsap
             .fromTo(
                 scrollTargetRef.current,
-                { position: CARD_COUNT },
+                { position: CARD_COUNT - 1 },
                 {
                     position: 0,
                     duration: 100,
@@ -45,7 +45,7 @@ const BookSection = () => {
                         trigger: sectionRef.current,
                         scrub: true,
                         pin: true,
-                        snap: 1 / (CARD_COUNT)
+                        snap: 1 / (CARD_COUNT - 1)
                     }
                 }
             );

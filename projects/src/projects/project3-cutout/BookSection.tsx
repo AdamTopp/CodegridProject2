@@ -40,10 +40,12 @@ const BookSection = () => {
                 {
                     position: 0,
                     duration: 100,
+                    ease: 'none',
                     scrollTrigger: {
                         trigger: sectionRef.current,
                         scrub: true,
-                        pin: true
+                        pin: true,
+                        snap: 1 / (CARD_COUNT)
                     }
                 }
             );
@@ -86,8 +88,8 @@ const BookSection = () => {
     }, { scope: sectionRef });
 
     return (
-        <div className={styles.wrapper}>
-            <section className={styles.section} ref={sectionRef}>
+        <section className={styles.wrapper} ref={sectionRef}>
+            <div className={styles.section}>
                 {Array.from({ length: CARD_COUNT }, (_, i) => (
                     <div
                         key={i}
@@ -95,8 +97,8 @@ const BookSection = () => {
                         style={{ '--myIndex': i, '--progress': 0 } as CSSProperties}
                     />
                 ))}
-            </section>
-        </div>
+            </div>
+        </section>
     );
 };
 

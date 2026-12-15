@@ -1,0 +1,52 @@
+.wrapper {
+    position: relative;
+    background: white;
+    height: 100svh;
+}
+.section {
+    position: absolute;
+    right: 0;
+    display: grid;
+    place-items: center;
+    height: 100svh;
+    width: 100%;
+    background: white;
+    // border: 4px solid blue;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+.card {
+    grid-area: 1/1;
+    width: 750px;
+    height: 950px;
+    // background-color: rgb(144, 189, 174);
+    background: red;
+    will-change: transform, opacity, filter;
+    
+    --stepDropPerCard: 0.35;
+    --edgeFadeRange: 0.35;
+    --maximumBlur: 25px;
+
+    --passedFade: calc(1 - var(--stepDropPerCard) * (var(--progress) - var(--myIndex)));
+    --approachFade: calc(1 - (var(--myIndex) - var(--progress)) / var(--edgeFadeRange));
+
+    // The single value everything else uses: 1 = fully present, 0 = gone
+    --presence: clamp(0, min(var(--passedFade), var(--approachFade)), 1);
+
+    opacity: var(--presence);
+    filter: blur(calc((1 - var(--presence)) * var(--maximumBlur)));
+
+    --scaleDropPerCard: 0.15;
+
+    // 1 at the center and for cards on the free side,
+    // 2% smaller for each step into the queue
+    --scale: calc(1 - var(--scaleDropPerCard) * max(0, var(--progress) - var(--myIndex)));
+
+    transform:
+        translateX(calc(270px * (var(--progress) - var(--myIndex))))
+        translateY(calc(30px * (var(--progress) - var(--myIndex))))
+        rotateY(calc(-12deg + (16deg * (var(--myIndex) - var(--progress)))))
+        rotateZ(calc(6deg + (-20deg * (var(--myIndex) - var(--progress)))))
+        scale(var(--scale));
+}

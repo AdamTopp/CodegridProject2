@@ -8,6 +8,7 @@ import ShowText from './showText';
 import SvgFilters from './svgFilters';
 import { SplitText } from 'gsap/SplitText';
 import { LineSwitcher } from './LineSwitcher';
+import BookSection from './BookSection';
 
 gsap.registerPlugin(useGSAP, MotionPathPlugin, SplitText);
 
@@ -64,7 +65,7 @@ const ITEMS: Item[] = [
                 timePeriod: 'Mloda Polska'
             },
             desciption: 'Poezja utkana z szeptow lisci, z\u00a0wiedzy zebranej w korzeniach dawnych pokolen',
-            genres: ['DRAMATURGIA', 'LIRYKA', 'POEMATY'],
+            genres: ['dramaturgia', 'liryka', 'poematy'],
             books: [
                 {
                     name: 'Wesele',
@@ -105,7 +106,7 @@ const ITEMS: Item[] = [
                 timePeriod: 'Mloda Polska'
             },
             desciption: 'Wiersze malowane w cieniu gorskich szczytow, w ciszy dolin i majestacie tatrzanskich turni',
-            genres: ['POEZJA', 'POWIEŚCI', 'DRAMATY'],
+            genres: ['poezja', 'powiesci', 'dramaty'],
             books: [
                 {
                     name: 'Poezje',
@@ -146,7 +147,7 @@ const ITEMS: Item[] = [
                 timePeriod:  'Mloda Polska'
             },
             desciption: 'Historie zapisane w chlopskich dloniach, w codziennym trudzie i odwiecznych obyczajach',
-            genres: ['POWIEŚCI', 'NOWELE', 'REPORTAŻE'],
+            genres: ['powiesci', 'nowele', 'reportaze'],
             books: [
                 {
                     name: 'Chlopi',
@@ -515,9 +516,9 @@ const ProjectThree = () => {
         autoAlpha: 0,
         duration: 0.5,
         ease: 'power1.out',
-        })
-        .add(headerTL, 0)
-        .add(categoriesTL, 0)
+        }, 0.075)
+        .add(headerTL, 0.075)
+        .add(categoriesTL, 0.075)
         
 
     return () => {
@@ -528,89 +529,92 @@ const ProjectThree = () => {
 
 
     return (
-        <section className={styles.section}>
-            <SvgFilters />
-            <div className={styles.content}>
-                <div className={styles.contentWrapper}>
-                    <div className={styles.logo}><Logo /></div>
-                    <div className={styles.headline}>
-                        <div className={styles.headlineHeader}>
-                            <div>Kolekcja klasyki</div>
-                            <LineSwitcher selectedId={selectedItem} />
-                            {/* <div className={styles.headlineHeaderCursive}>{ITEMS.find((i) => i.id === selectedItem)?.name}</div> */}
-                        </div>
-                        <div className={`${styles.line} ${styles.lineTop}`} />
-                        <div className={styles.authorContainer} ref={containerRef}>
-                            {ITEMS.map((item, ind) => (
-                                <div data-list-id={ind} key={`author-list-${ind}`} className={`${styles.authorList}`}>
-                                    <div className={`${styles.authorInfo}`}>
-                                        <div className={`${styles.sectionHeader} ${styles.progress}`}>
-                                            <div className={`${styles.descriptionBirth}`}>{item.info.authorInfo.birth}</div>
-                                            <div className={`${styles.descriptionHeader}`}>{item.info.authorInfo.titles}</div>
-                                            <div className={`${styles.descriptionTime}`}>({item.info.authorInfo.timePeriod})</div>
-                                        </div>
-                                        <div className='secTwo'>
-                                            <div className={`${styles.descriptionPoem}`}>{item.info.desciption}</div>
-                                        </div>
-                                    </div>
-                                    <ul className={styles.descriptionBookList}>
-                                        <div className={styles.lineWrapper}>
-                                            <div className={`${styles.descriptionCategory}`}>
-                                                {item.info.genres.map((i) => (<span className={`${styles.progress}`}>{i}</span>))}
+        <div>
+            <section className={styles.section}>
+                <SvgFilters />
+                <div className={styles.content}>
+                    <div className={styles.contentWrapper}>
+                        <div className={styles.logo}><Logo /></div>
+                        <div className={styles.headline}>
+                            <div className={styles.headlineHeader}>
+                                <div>Kolekcja klasyki</div>
+                                <LineSwitcher selectedId={selectedItem} />
+                                {/* <div className={styles.headlineHeaderCursive}>{ITEMS.find((i) => i.id === selectedItem)?.name}</div> */}
+                            </div>
+                            <div className={`${styles.line} ${styles.lineTop}`} />
+                            <div className={styles.authorContainer} ref={containerRef}>
+                                {ITEMS.map((item, ind) => (
+                                    <div data-list-id={ind} key={`author-list-${ind}`} className={`${styles.authorList}`}>
+                                        <div className={`${styles.authorInfo}`}>
+                                            <div className={`${styles.sectionHeader} ${styles.progress}`}>
+                                                <div className={`${styles.descriptionBirth}`}>{item.info.authorInfo.birth}</div>
+                                                <div className={`${styles.descriptionHeader}`}>{item.info.authorInfo.titles}</div>
+                                                <div className={`${styles.descriptionTime}`}>({item.info.authorInfo.timePeriod})</div>
                                             </div>
-                                            <div className={`${styles.progress} ${styles.line} ${styles.lineBot}`} />
+                                            <div className='secTwo'>
+                                                <div className={`${styles.descriptionPoem}`}>{item.info.desciption}</div>
+                                            </div>
                                         </div>
-                                        {item.info.books.map((i) => (<li className={`${styles.authorVerse} ${styles.progress} ${styles.descriptionBook}`}>
-                                            {i.name}
-                                            <span className={styles.descriptionBookSeparator} />
-                                            <span className={styles.descriptionBookRelease}>({i.year})</span>
-                                        </li>))}
-                                    </ul>
+                                        <ul className={styles.descriptionBookList}>
+                                            <div className={styles.lineWrapper}>
+                                                <div className={`${styles.descriptionCategory}`}>
+                                                    {item.info.genres.map((i) => (<span className={`${styles.progress}`}>{i}</span>))}
+                                                </div>
+                                                <div className={`${styles.progress} ${styles.line} ${styles.lineBot}`} />
+                                            </div>
+                                            {item.info.books.map((i) => (<li className={`${styles.progress} ${styles.authorVerse} ${styles.descriptionBook}`}>
+                                                {i.name}
+                                                <span className={styles.descriptionBookSeparator} />
+                                                <span className={styles.descriptionBookRelease}>({i.year})</span>
+                                            </li>))}
+                                        </ul>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                        <div className={styles.buttons}>
+                            {ITEMS.map((el, ind) => (
+                                <div className={styles.button} onMouseEnter={() => selectId(ind)} onClick={() => handleMouseDown()} data-selected={selectedItem === ind}>
+                                    <span className={styles.buttonContent}>
+                                        <span className={`${styles.buttonSubtext} ${styles.buttonIndex}`}>0{ind+1}.</span>
+                                        <span className={styles.buttonName}>{el.name}</span>
+                                    </span>
+                                    <span className={styles.buttonSubtext}>{el.adjectives.join(', ')}</span>
                                 </div>
                             ))}
                         </div>
                     </div>
-                    <div className={styles.buttons}>
-                        {ITEMS.map((el, ind) => (
-                            <div className={styles.button} onMouseEnter={() => selectId(ind)} onClick={() => handleMouseDown()} data-selected={selectedItem === ind}>
-                                <span className={styles.buttonContent}>
-                                    <span className={`${styles.buttonSubtext} ${styles.buttonIndex}`}>0{ind+1}.</span>
-                                    <span className={styles.buttonName}>{el.name}</span>
-                                </span>
-                                <span className={styles.buttonSubtext}>{el.adjectives.join(', ')}</span>
-                            </div>
-                        ))}
+                    <div className={styles.contentBackdrops}>
+                        <div className={styles.contentBackdropOne}></div>
+                        <div className={styles.contentBackdropTwo}></div>
                     </div>
+                    <div className={styles.contentShadow}></div>
                 </div>
-                <div className={styles.contentBackdrops}>
-                    <div className={styles.contentBackdropOne}></div>
-                    <div className={styles.contentBackdropTwo}></div>
-                </div>
-                <div className={styles.contentShadow}></div>
-            </div>
-            <div className={styles.wrapper} ref={wrapperRef}>
-                <div className={`${styles.card}`} ref={firstCardRef}>
-                    <div className={`${styles.trackingOuter}`} ref={trackingRef2}>
-                        <ShowText items={ITEMS} selectedId={selectedItem} />
-                    </div>
-                </div>
-                <div className={`${styles.card} ${styles.cardMiddle}`} ref={markerWrapperRef}>
-                    <div id="cardContent2" className={`${styles.tracking} trackingContent`} ref={trackingRef}>
-                        <ShowText items={ITEMS} selectedId={selectedItem} />
-                    </div>
-                    <div className={styles.contentShadow2}></div>
-                    <div id='contentMiddle' className={`${styles.cardContent} ${styles.cardContentMiddle}`}>
-                        <div className={`${styles.card} ${styles.cardSmall}`} ref={cardSmall}>
-                            <div id='contentSmall' className={`${styles.cardContent} ${styles.cardContentSmall}`}>
-                                <ShowText items={ITEMS} selectedId={selectedItem} />
-                            </div>
-                            <div id='marker' className={`${styles.marker}`} ref={marker}></div>
+                <div className={styles.wrapper} ref={wrapperRef}>
+                    <div className={`${styles.card}`} ref={firstCardRef}>
+                        <div className={`${styles.trackingOuter}`} ref={trackingRef2}>
+                            <ShowText items={ITEMS} selectedId={selectedItem} />
                         </div>
                     </div>
-                    <div id='marker2' className={`${styles.markerMiddle}`} ref={marker2}></div>
+                    <div className={`${styles.card} ${styles.cardMiddle}`} ref={markerWrapperRef}>
+                        <div id="cardContent2" className={`${styles.tracking} trackingContent`} ref={trackingRef}>
+                            <ShowText items={ITEMS} selectedId={selectedItem} />
+                        </div>
+                        <div className={styles.contentShadow2}></div>
+                        <div id='contentMiddle' className={`${styles.cardContent} ${styles.cardContentMiddle}`}>
+                            <div className={`${styles.card} ${styles.cardSmall}`} ref={cardSmall}>
+                                <div id='contentSmall' className={`${styles.cardContent} ${styles.cardContentSmall}`}>
+                                    <ShowText items={ITEMS} selectedId={selectedItem} />
+                                </div>
+                                <div id='marker' className={`${styles.marker}`} ref={marker}></div>
+                            </div>
+                        </div>
+                        <div id='marker2' className={`${styles.markerMiddle}`} ref={marker2}></div>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+            <BookSection />
+        </div>
     )
 }
 

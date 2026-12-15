@@ -1,0 +1,103 @@
+import { useGSAP } from '@gsap/react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useRef, type CSSProperties } from 'react';
+import styles from './BookSection.module.scss';
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+const CARD_COUNT = 5;
+
+const STIFFNESS = 60;          // higher = snappier, lower = floatier
+const LAG_SPREAD = 0.35;       // each next card is this much softer (more lag)
+const DAMPING_RATIO = 0.85;    // 1 = no overshoot, <1 = slight bounce, >1 = sluggish
+
+interface ScrollState {
+    position: number;
+}
+
+interface CardState {
+    el: HTMLElement,
+    springStrength: number,
+    friction: number,
+    value: number,
+    velocity: number,
+}
+
+const BookSection = () => {
+    const sectionRef = useRef<HTMLElement>(null);
+    const scrollTargetRef = useRef<ScrollState>({ position: 0 });
+    const cardsRef = useRef<CardState[]>([]);
+
+    useGSAP(() => {
+        const cards = gsap.utils.toArray<HTMLElement>(`.${styles.card}`);
+
+        // 1. Scroll → target (no smoothing here, scrub: true is exact)
+        gsap
+            .fromTo(
+                scrollTargetRef.current,
+                { position: CARD_COUNT },
+                {
+                    position: 0,
+                    duration: 100,
+                    scrollTrigger: {
+                        trigger: sectionRef.current,
+                        scrub: true,
+                        pin: true
+                    }
+                }
+            );
+
+        // 2. One spring per card
+        cardsRef.current = cards.map((el, i) => {
+            const k = STIFFNESS / (1 + i * LAG_SPREAD);
+            return {
+                el,
+                springStrength: k,
+                friction: 2 * DAMPING_RATIO * Math.sqrt(k),
+                value: 0,
+                velocity: 0,
+            };
+        });
+
+        const tick = (_time: number, deltaTime: number) => {
+            const dt = Math.min(deltaTime / 1000, 1 / 30);  // clamp after tab switches
+            const target = scrollTargetRef.current.position;
+            const cards = cardsRef.current;
+            for (const s of cards) {
+                const settled = Math.abs(target - s.value) < 0.001 && Math.abs(s.velocity) < 0.001;
+                if (settled) {
+                    if (s.value !== target) {
+                        s.value = target;
+                        s.velocity = 0;
+                        s.el.style.setProperty('--progress', String(s.value));
+                    }
+                    continue;
+                }
+                const a = s.springStrength * (target - s.value) - s.friction * s.velocity;
+                s.velocity += a * dt;
+                s.value += s.velocity * dt;
+                s.el.style.setProperty('--progress', s.value.toFixed(4));
+            }
+        };
+
+        gsap.ticker.add(tick);
+        return () => gsap.ticker.remove(tick);
+    }, { scope: sectionRef });
+
+    return (
+        <div className={styles.wrapper}>
+            <section className={styles.section} ref={sectionRef}>
+                {Array.from({ length: CARD_COUNT }, (_, i) => (
+                    <div
+                        key={i}
+                        className={styles.card}
+                        style={{ '--myIndex': i, '--progress': 0 } as CSSProperties}
+                    />
+                ))}
+            </section>
+        </div>
+    );
+};
+
+export default BookSection;

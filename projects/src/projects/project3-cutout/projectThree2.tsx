@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import styles from './projectThree2.module.scss';
 import { useGSAP } from '@gsap/react';
 import { gsap } from "gsap";
@@ -9,6 +9,7 @@ import SvgFilters from './svgFilters';
 import { SplitText } from 'gsap/SplitText';
 import { LineSwitcher } from './LineSwitcher';
 import BookSection from './BookSection';
+import Lenis from "lenis";
 
 gsap.registerPlugin(useGSAP, MotionPathPlugin, SplitText);
 
@@ -203,6 +204,19 @@ const ProjectThree = () => {
     const openTimeline = useRef<gsap.core.Timeline | null>(null);
     const splitsRef = useRef<SplitText[]>([]);
 
+
+    useEffect(() => {
+    const lenis = new Lenis({ autoRaf: false });
+
+    const tick = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0); // avoid GSAP "catching up" and causing jumps
+
+    return () => {
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+    };
+    }, []);
     const selectId = (id: number) => {
         const tl = openTimeline.current;
         const xTo = xToRef.current;
@@ -527,9 +541,22 @@ const ProjectThree = () => {
     };
     }, [selectedItem]);
 
+    useGSAP(() => {
+        gsap.to(`.${styles.cardContentSmall}`, {
+            "--paralax": 0.75,
+            opacity: 0.05,
+            ease: "none", // keep it linear so it tracks the scroll 1:1
+            scrollTrigger: {
+                trigger: `.${styles.section}`,
+                start: "top top",    // section top reaches viewport top = it starts disappearing
+                end: "bottom top",   // section bottom reaches viewport top = fully gone
+                scrub: true,
+            },
+        });
+    }, []);
 
     return (
-        <div>
+        <div id='rootEl'>
             <section className={styles.section}>
                 <SvgFilters />
                 <div className={styles.content}>

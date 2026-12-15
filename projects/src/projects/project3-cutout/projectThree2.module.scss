@@ -326,7 +326,7 @@ $growScaleInside: 6;
     --mask-current-height: calc(var(--mask-current-width) / var(--mask-ratio));
 
     mask-size: var(--mask-current-width) var(--mask-current-height);
-    background-color: white;
+    background-color: $background;
 }
 
 .marker {
@@ -391,10 +391,11 @@ $growScaleInside: 6;
     }
 
     &Small {
+        --paralax: 1;
         line-height: 0.775;
         letter-spacing: -1%;
         font-size: var(--text-small);
-        transform: rotate(calc(0deg - var(--middle-angle) - var(--small-angle))) scale(0.95);
+        transform: rotate(calc(0deg - var(--middle-angle) - var(--small-angle))) scale(calc(0.95 * var(--paralax))) translateY(calc(150vh * (1 - var(--paralax))));
         filter: url(#grainyBlurInner);
     }
 }

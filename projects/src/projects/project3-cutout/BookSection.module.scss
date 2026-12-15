@@ -1,6 +1,8 @@
+$background: rgb(243, 243, 243);
+
 .wrapper {
     position: relative;
-    background: white;
+    background: $background;
     height: 100svh;
     overflow: hidden;
 }
@@ -22,6 +24,7 @@
     // background-color: rgb(144, 189, 174);
     background: red;
     will-change: transform, opacity, filter;
+    // --progress: 0
     
     --stepDropPerCard: 0.25;
     --edgeFadeRange: 0.35;

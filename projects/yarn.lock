@@ -1001,6 +1001,11 @@ keyv@^5.6.0:
   dependencies:
     "@keyv/serialize" "^1.1.1"
 
+lenis@^1.3.30:
+  version "1.3.30"
+  resolved "https://registry.yarnpkg.com/lenis/-/lenis-1.3.30.tgz#70bf7460401c7a335bba1ab466feb1fdd895ec15"
+  integrity sha512-RrYCD1E2Nzyy5dk70yxDCz7DMTLvAixy/dk4XA4XNJD4rHrDzmNVM5xsMydDVUJb78dDCnKHOyX5fPBYZkMLMw==
+
 levn@^0.4.1:
   version "0.4.1"
   resolved "https://registry.yarnpkg.com/levn/-/levn-0.4.1.tgz#ae4562c007473b932a6200d403268dd2fffc6ade"

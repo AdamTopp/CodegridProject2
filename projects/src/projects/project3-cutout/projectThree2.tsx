@@ -10,6 +10,7 @@ import { SplitText } from 'gsap/SplitText';
 import { LineSwitcher } from './LineSwitcher';
 import BookSection from './BookSection';
 import Lenis from "lenis";
+import TextSection from './TextSection';
 
 gsap.registerPlugin(useGSAP, MotionPathPlugin, SplitText);
 
@@ -646,6 +647,7 @@ const ProjectThree = () => {
                 </div>
             </section>
             <BookSection />
+            <TextSection />
         </div>
     )
 }

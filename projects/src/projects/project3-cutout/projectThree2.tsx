@@ -54,7 +54,7 @@ export interface Item {
     info: Info
 };
 
-const ITEMS: Item[] = [
+export const ITEMS: Item[] = [
     {
         id: 0,
         name: 'Stanislaw\u00a0Wyspianski',

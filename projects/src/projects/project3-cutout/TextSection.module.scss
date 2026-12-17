@@ -11,7 +11,7 @@ $gap: 1rem;
 
 .section {
     background: $background;
-    padding-bottom: 32px;
+    padding-bottom: 1.25rem;
 }
 
 .grid {
@@ -32,13 +32,15 @@ $gap: 1rem;
     grid-row: 1;
     font-size: 3.75rem;
     color: $main;
-    text-indent: col-span(5);
     line-height: 1;
 
     font-family: "Charis SIL", serif;
         font-style: normal;
     font-weight: 500;
-    text-align: justify
+
+    & > div:first-of-type {
+        margin-left: 50%;
+    }
 }
 
 .gridIndicator {
@@ -47,15 +49,15 @@ $gap: 1rem;
     grid-row: 1;
     z-index: 1;
     color: rgba($main, 1);
-    font-size: 1.75rem;
+    font-size: 2rem;
     display: flex;
     gap: 0.5rem;
     align-items: center;
     line-height: 1;
     
-    font-family: "Poppins", sans-serif;
-    font-weight: 500;
-    font-style: normal;
+    font-family: "cormorant-infant", sans-serif;
+    font-weight: 400;
+    font-style: italic;
     text-transform: uppercase;
     margin-top: 0.75rem;
 
@@ -64,8 +66,8 @@ $gap: 1rem;
         content: '';
         display: block;
         background-color: rgba($main, 1);
-        width: 0.5rem;
-        height: 0.5rem;
+        width: 0.25rem;
+        height: 0.25rem;
         border-radius: 50%;
         margin-left: 1rem;
     }
@@ -82,8 +84,13 @@ $gap: 1rem;
 .image {
     grid-column: 1 / span 4;
     grid-row: 1 / span 2;
-    background: red;
+    background: orange;
     border-radius: 8px;
+    background-image: url('./Project3/chlopi.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position-y: -200px;
+    background-position-x: -220px;
 }
 
 .addnotations {
@@ -100,6 +107,7 @@ $gap: 1rem;
     justify-content: space-between;
     gap: 1.75rem;
     & div {
+        text-align: justify;
         display: flex;
 
         & p:first-of-type {
@@ -110,11 +118,10 @@ $gap: 1rem;
     &Text {
         display: flex;
         flex-direction: column;
-        gap: 1rem;
-
         & a {
             text-decoration: none;
             color: $main;
+            margin-top: 1rem;
         }
     }
 }

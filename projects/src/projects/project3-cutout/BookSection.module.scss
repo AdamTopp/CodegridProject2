@@ -1,4 +1,5 @@
 $background: rgb(243, 243, 243);
+$main: rgb(194, 56, 56);
 
 .wrapper {
     position: relative;
@@ -56,6 +57,208 @@ $background: rgb(243, 243, 243);
         translateY(calc(16px * (var(--progress) - var(--myIndex))))
         rotateY(calc(-8deg + (4deg * (var(--myIndex) - var(--progress)))))
         rotateZ(calc(2deg + (-3deg * (var(--myIndex) - var(--progress)))))
-        // rotateZ(3deg)
         scale(var(--scale));
+}
+
+.desc {
+    &Wrapper {
+        width: 43%;
+        height: 100%;
+        position: absolute;
+        display: flex;
+        justify-content: end;
+        align-items: center;
+    }
+
+    &Window {
+        height: fit-content;
+        width: fit-content;
+        color: $main;
+    }
+}
+
+// =========================
+
+$fontScale: 1.4;
+
+.description {
+    display: grid;
+    place-items: center;
+    color: $main;
+
+    &Birth {
+        filter: blur(calc((1 - var(--progress)) * 5px));
+        font-family: "cormorant-infant", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: calc(1.15rem * $fontScale * var(--text-scale));
+        width: fit-content;
+    }
+
+    &Time {
+        filter: blur(calc((1 - var(--progress)) * 5px));
+        font-family: "cormorant-infant", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: calc(1.25rem * $fontScale * var(--text-scale));
+    }
+
+    &Poem {
+        will-change: transform;
+        font-family: "cormorant-infant", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: calc(1.25rem * $fontScale * var(--text-scale));
+        max-width: 300px;
+        transform-origin: left;
+        line-height: 1;
+        transform: translateY(calc((1 - var(--progress)) * -5px)) scale(calc(1 - ((1 - var(--progress)) * 0.05)));
+    }
+
+    &Header {
+        filter: blur(calc((1 - var(--progress)) * 5px));
+        font-family: "kepler-3-condensed", sans-serif;
+        font-weight: 500;
+        font-style: italic;
+        font-size: calc(2.15rem * $fontScale * var(--text-scale));
+        width: fit-content;
+        margin: 0.4rem 0;
+    }
+
+    &Book {
+        font-family: "kepler-3-condensed", sans-serif;
+        font-weight: 300;
+        font-style: italic;
+        font-size: calc(1.4rem * $fontScale * var(--text-scale));
+        display: flex;
+        align-items: center;
+        transform-origin: left;
+        gap: 0.3rem;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(calc((1 - var(--progress)) * -5px));
+        will-change: transform;
+
+        &Separator {
+            width: 0.9rem;
+            height: 1px;
+            background-color: $main;
+        }
+
+        &Release {
+            font-family: "cormorant-infant", sans-serif;
+            font-weight: 400;
+            font-style: italic;
+            font-size: calc(1.1rem * $fontScale * var(--text-scale));
+        }
+
+        &List {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+    }
+
+    &Category {
+        // font-family: "kepler-std-condensed", sans-serif;
+        // font-weight: 300;
+        font-family: "kepler-3-condensed", sans-serif;
+        font-weight: 300;
+        font-style: italic;
+        text-transform: capitalize;
+        font-size: calc(1.4rem * $fontScale * var(--text-scale));
+        display: flex;
+
+        & span {
+            display: flex;
+            align-items: center;
+            filter: blur(calc((1 - var(--progress)) * 5px));
+        }
+
+        & span:not(:first-child)::before {
+            display: flex;
+            align-items: center;
+            line-height: 1;
+            content: '·';
+            margin: 0 0.4rem;
+        }
+    }
+}
+
+.author {
+    &Container {
+        display: grid;
+    }
+    &List {
+        grid-area: 1/1;
+    }
+
+    &Info {
+        grid-area: 1/1;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    &Verse {
+        filter: blur(calc((1 - var(--progress)) * 5px));
+        opacity: 0;
+        visibility: hidden;
+        list-style: none;
+    }
+}
+
+.lineWrapper {
+    display: inline-block;
+    width: fit-content;
+}
+
+.line {
+    height: 1px;
+    background-color: $main;
+
+    &Top {
+        width: 300px;
+        margin: 1.2rem 0 2rem 0;
+    }
+
+    &Bot {
+        // width: calc(100% * var(--progress));
+        // opacity: calc(100% * var(--progress));
+        // filter: blur(calc((1 - var(--progress)) * 5px));
+        // width: 300px;
+        margin: 0.85rem 0;
+    }
+}
+
+.price {
+    &Wrapper {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    &Button {
+        margin-top: 0.25rem;
+        margin-left: 0.5rem;
+        padding: 0.75rem 2.5rem;
+        font-size: 1.25rem;
+        background-color: $main;
+        color: $background;
+        font-family: "kepler-3-condensed", sans-serif;
+        font-weight: 300;
+        font-style: italic;
+        cursor: pointer;
+    }
+
+    &Indicator {
+        font-family: "Poppins", sans-serif;
+        font-weight: 300;
+        font-style: normal;
+        font-size: 1.25rem;
+        font-style: normal;
+        color: rgba($main, 0.8);
+        text-transform: lowercase;
+    }
 }

@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useRef, type CSSProperties } from 'react';
 import styles from './BookSection.module.scss';
+import { ITEMS } from './projectThree2';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -89,6 +90,32 @@ const BookSection = () => {
 
     return (
         <section className={styles.wrapper} ref={sectionRef}>
+            <div className={styles.descWrapper}>
+                <div className={styles.descWindow}>
+                    <div className={`${styles.authorInfo}`}>
+                        <div className={`${styles.sectionHeader}`}>
+                            <div className={`${styles.descriptionBirth}`}>{ITEMS[0].info.authorInfo.birth}</div>
+                            <div className={`${styles.descriptionHeader}`}>{ITEMS[0].info.authorInfo.titles}</div>
+                            <div className={`${styles.descriptionTime}`}>({ITEMS[0].info.authorInfo.timePeriod})</div>
+                        </div>
+                        <div className='secTwo'>
+                            <div className={`${styles.descriptionPoem}`}>{ITEMS[0].info.desciption}</div>
+                        </div>
+                    </div>
+                    <ul className={styles.descriptionBookList}>
+                        <div className={styles.lineWrapper}>
+                            <div className={`${styles.descriptionCategory}`}>
+                                {ITEMS[0].info.genres.map((i) => (<span>{i}</span>))}
+                            </div>
+                            <div className={`${styles.line} ${styles.lineBot}`} />
+                        </div>
+                    </ul>
+                    <div className={styles.priceWrapper}>
+                        <button className={styles.priceButton}>Dodaj</button>
+                        <div className={styles.priceIndicator}>59,99 zł</div>
+                    </div>
+                </div>
+            </div>
             <div className={styles.section}>
                 {Array.from({ length: CARD_COUNT }, (_, i) => (
                     <div

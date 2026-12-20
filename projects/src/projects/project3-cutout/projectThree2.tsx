@@ -595,11 +595,6 @@ const ProjectThree = () => {
                                                 </div>
                                                 <div className={`${styles.progress} ${styles.line} ${styles.lineBot}`} />
                                             </div>
-                                            {item.info.books.map((i) => (<li className={`${styles.progress} ${styles.authorVerse} ${styles.descriptionBook}`}>
-                                                {i.name}
-                                                <span className={styles.descriptionBookSeparator} />
-                                                <span className={styles.descriptionBookRelease}>({i.year})</span>
-                                            </li>))}
                                         </ul>
                                     </div>
                                 ))}
